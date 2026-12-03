@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://djpdynu41wrro"]
+
+[ext_resource type="Script" uid="uid://cat0sjgxjbyuf" path="res://scenes/interactable/interactable.gd" id="1_4b5tc"]
+[ext_resource type="Texture2D" uid="uid://dg2aww5prtyd0" path="res://icon.svg" id="1_g88tj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(32, 32)
+
+[node name="Interactable" type="Area2D" unique_id=1639063259]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_4b5tc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1464317281]
+position = Vector2(9.536743e-07, 9.536743e-07)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_g88tj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1773269201]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="Label" type="Label" parent="." unique_id=38617794]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E]"
