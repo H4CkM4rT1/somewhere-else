@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://qw4it4qlm7uf"]
+
+[ext_resource type="Script" uid="uid://cr4xop4r5mwaq" path="res://scenes/ui/clock_ui.gd" id="1_eoyw0"]
+[ext_resource type="Texture2D" uid="uid://dcjq2a5f2gluc" path="res://sprites/90090d2f8dcde0ce5224d33dc8dd95e6.jpg" id="2_svlan"]
+
+[node name="ClockUI" type="CanvasLayer" unique_id=2013359919]
+script = ExtResource("1_eoyw0")
+
+[node name="Control" type="Control" parent="." unique_id=412019293]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_top = -163.0
+offset_right = -83.0
+offset_bottom = -163.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Control" unique_id=1914682122]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.1764706)
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1138730093]
+custom_minimum_size = Vector2(300, 360)
+custom_maximum_size = Vector2(300, 360)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClockFace" type="TextureRect" parent="Control/Panel" unique_id=1192648363]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 95.0
+offset_top = 81.0
+offset_right = 195.0
+offset_bottom = 181.0
+texture = ExtResource("2_svlan")
+
+[node name="HourLabel" type="Label" parent="Control/Panel" unique_id=1499879547]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 47.0
+offset_right = 158.0
+offset_bottom = 70.0
+text = "12:00"
+
+[node name="PreviousButton" type="Button" parent="Control/Panel" unique_id=1513496736]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 241.0
+offset_right = 116.0
+offset_bottom = 272.0
+text = "-"
+
+[node name="NextButton" type="Button" parent="Control/Panel" unique_id=1302084113]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 243.0
+offset_right = 215.0
+offset_bottom = 274.0
+text = "+"
+
+[node name="CloseButton" type="Button" parent="Control/Panel" unique_id=1081423558]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 4.0
+offset_right = 294.0
+offset_bottom = 35.0
+text = "X"
+
+[connection signal="pressed" from="Control/Panel/PreviousButton" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="Control/Panel/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Control/Panel/CloseButton" to="." method="_on_close_button_pressed"]

@@ -1,5 +1,11 @@
 extends CharacterBody2D
 
+enum State {
+	NORMAL,
+	PUZZLE
+}
+
+var current_state: State = State.NORMAL
 @export var speed: float = 150.0
 @onready var interaction_area: Area2D = $InteractionArea
 var nearby_interactables: Array[Interactable] = []
@@ -7,11 +13,17 @@ var current_interactable: Interactable = null
 
 
 func _physics_process(_delta: float) -> void:
-	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	match  current_state:
+		State.NORMAL:
+			var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
-	velocity = direction * speed
+			velocity = direction * speed
 	
-	move_and_slide()
+			move_and_slide()
+			update_interactable()
+		
+		State.PUZZLE:
+			velocity = Vector2.ZERO
 
 
 func _on_interaction_area_area_entered(area: Area2D) -> void:
@@ -41,3 +53,20 @@ func update_interactable() -> void:
 		if is_instance_valid(current_interactable):
 			current_interactable.hide_prompt()
 		current_interactable = closest
+		
+		if is_instance_valid(current_interactable):
+			current_interactable.show_prompt()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if current_state != State.NORMAL:
+		return
+	
+	if event.is_action_pressed("interact"):
+		if is_instance_valid(current_interactable):
+			current_interactable.interact()
+
+func enter_puzzle() -> void:
+	current_state = State.PUZZLE
+
+func exit_puzzle() -> void:
+	current_state = State.NORMAL

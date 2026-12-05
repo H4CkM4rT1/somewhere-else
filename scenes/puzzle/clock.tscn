@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://kqobdtpw6s7v"]
+
+[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="1_5funh"]
+[ext_resource type="Script" uid="uid://dju2bj1pw0n2" path="res://scenes/puzzle/clock.gd" id="2_pmt2h"]
+
+[node name="Clock" unique_id=1639063259 instance=ExtResource("1_5funh")]
+script = ExtResource("2_pmt2h")
+current_hour = 12

@@ -1,7 +1,35 @@
 [gd_scene format=3 uid="uid://d360r514vukrg"]
 
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_acg1w"]
+[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="2_auoac"]
+[ext_resource type="PackedScene" uid="uid://kqobdtpw6s7v" path="res://scenes/puzzle/clock.tscn" id="3_mrjf7"]
+[ext_resource type="PackedScene" uid="uid://qw4it4qlm7uf" path="res://scenes/ui/clock_ui.tscn" id="4_kkyfs"]
+[ext_resource type="Script" uid="uid://hjqhrlijlao4" path="res://scenes/rooms/puzzle_manager.gd" id="5_kkiod"]
 
 [node name="test_level" type="Node2D" unique_id=1474305670]
 
 [node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_acg1w")]
+
+[node name="Interactable" parent="." unique_id=1639063259 instance=ExtResource("2_auoac")]
+position = Vector2(250, 87)
+
+[node name="Clock" parent="." unique_id=806657091 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
+position = Vector2(97, 261)
+clock_ui = NodePath("../ClockUI")
+
+[node name="Clock3" parent="." unique_id=306946656 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
+position = Vector2(202, 399)
+clock_ui = NodePath("../ClockUI")
+
+[node name="Clock2" parent="." unique_id=453300410 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
+position = Vector2(47, 384)
+clock_ui = NodePath("../ClockUI")
+
+[node name="ClockUI" parent="." unique_id=2013359919 node_paths=PackedStringArray("player") instance=ExtResource("4_kkyfs")]
+player = NodePath("../Player")
+
+[node name="PuzzleManager" type="Node" parent="." unique_id=1648785215 node_paths=PackedStringArray("clock_1", "clock_2", "clock_3")]
+script = ExtResource("5_kkiod")
+clock_1 = NodePath("../Clock")
+clock_2 = NodePath("../Clock2")
+clock_3 = NodePath("../Clock3")

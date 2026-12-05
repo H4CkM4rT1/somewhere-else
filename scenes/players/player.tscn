@@ -25,6 +25,7 @@ shape = SubResource("RectangleShape2D_x15ge")
 [node name="InteractionArea" type="Area2D" parent="." unique_id=531534840]
 collision_layer = 0
 collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=843038470]
 shape = SubResource("CircleShape2D_ldeu4")
