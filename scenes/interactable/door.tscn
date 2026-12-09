@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://coby4pk65ktfi"]
+
+[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="1_nkkm8"]
+[ext_resource type="Script" uid="uid://dqws0fabuq8m7" path="res://scenes/interactable/door.gd" id="2_gg805"]
+
+[node name="Door" unique_id=1639063259 instance=ExtResource("1_nkkm8")]
+script = ExtResource("2_gg805")
+is_locked = true
+next_room = null

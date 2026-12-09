@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dg2mtxmelwfu1"]
+
+[ext_resource type="Script" uid="uid://b4by61goqprl2" path="res://scenes/characters/aion.gd" id="1_24yq1"]
+[ext_resource type="Texture2D" uid="uid://dcjq2a5f2gluc" path="res://sprites/90090d2f8dcde0ce5224d33dc8dd95e6.jpg" id="1_cvo51"]
+[ext_resource type="Script" uid="uid://b7xm1uch3d2pd" path="res://scenes/characters/interaction_area.gd" id="3_opq7j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k0akp"]
+radius = 24.083189
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtqtc"]
+radius = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ndsek"]
+radius = 20.0
+
+[node name="Aion" type="CharacterBody2D" unique_id=760743112]
+collision_layer = 8
+script = ExtResource("1_24yq1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034904971]
+position = Vector2(-2.861023e-06, -1.1920929e-06)
+scale = Vector2(0.091690525, 0.101265825)
+texture = ExtResource("1_cvo51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135640932]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=192294949]
+path_desired_distance = 4.0
+target_desired_distance = 6.0
+path_max_distance = 30.0
+debug_enabled = true
+
+[node name="CountdownTimer" type="Timer" parent="." unique_id=1856893907]
+
+[node name="CountdownLabel" type="Label" parent="." unique_id=1614214815]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "10"
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=547812079]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_opq7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=165135992]
+shape = SubResource("CircleShape2D_k0akp")
+
+[node name="Label" type="Label" parent="InteractionArea" unique_id=2105157923]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E]"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=146963547]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2093378126]
+shape = SubResource("CircleShape2D_rtqtc")
+
+[node name="VisionRay" type="RayCast2D" parent="." unique_id=63013600]
+collision_mask = 3
+
+[node name="CatchArea" type="Area2D" parent="." unique_id=1508465286]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatchArea" unique_id=234677766]
+shape = SubResource("CircleShape2D_ndsek")
+
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="CatchArea" to="." method="_on_catch_area_body_entered"]

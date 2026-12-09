@@ -9,7 +9,7 @@ size = Vector2(32, 32)
 [sub_resource type="CircleShape2D" id="CircleShape2D_ldeu4"]
 radius = 48.0
 
-[node name="Player" type="CharacterBody2D" unique_id=911484585]
+[node name="Player" type="CharacterBody2D" unique_id=911484585 groups=["player"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ldeu4")

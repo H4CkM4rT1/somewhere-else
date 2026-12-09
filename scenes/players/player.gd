@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 enum State {
 	NORMAL,
-	PUZZLE
+	PUZZLE,
+	CAUGHT
 }
 
 var current_state: State = State.NORMAL
@@ -13,6 +14,10 @@ var current_interactable: Interactable = null
 
 
 func _physics_process(_delta: float) -> void:
+	if current_state == State.CAUGHT:
+		velocity = Vector2.ZERO
+		return
+	
 	match  current_state:
 		State.NORMAL:
 			var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -58,6 +63,9 @@ func update_interactable() -> void:
 			current_interactable.show_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if current_state == State.CAUGHT:
+		return
+	
 	if current_state != State.NORMAL:
 		return
 	
@@ -66,7 +74,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			current_interactable.interact()
 
 func enter_puzzle() -> void:
+	if current_state == State.CAUGHT:
+		return
+	
 	current_state = State.PUZZLE
+	velocity = Vector2.ZERO
 
 func exit_puzzle() -> void:
+	if current_state == State.CAUGHT:
+		return
+	
 	current_state = State.NORMAL
+
+func get_caught() -> void:
+	current_state = State.CAUGHT
+	velocity = Vector2.ZERO

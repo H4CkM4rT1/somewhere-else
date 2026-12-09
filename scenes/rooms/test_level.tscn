@@ -1,35 +1,276 @@
 [gd_scene format=3 uid="uid://d360r514vukrg"]
 
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_acg1w"]
-[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="2_auoac"]
 [ext_resource type="PackedScene" uid="uid://kqobdtpw6s7v" path="res://scenes/puzzle/clock.tscn" id="3_mrjf7"]
 [ext_resource type="PackedScene" uid="uid://qw4it4qlm7uf" path="res://scenes/ui/clock_ui.tscn" id="4_kkyfs"]
 [ext_resource type="Script" uid="uid://hjqhrlijlao4" path="res://scenes/rooms/puzzle_manager.gd" id="5_kkiod"]
+[ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="6_wyxu7"]
+[ext_resource type="PackedScene" uid="uid://dg2mtxmelwfu1" path="res://scenes/characters/aion.tscn" id="7_f1nfj"]
+[ext_resource type="Script" uid="uid://70pgclu8kn66" path="res://scenes/rooms/transition.gd" id="7_lf7eo"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x15ge"]
+vertices = PackedVector2Array(664, 423, 664, 60, 705.1875, 60, 707.8203, 450.14063, 561, 450.97656, 585, 423, 561, 93, 585, 60, 427, 60, 482, 93, 427, 421, 482, 451, 302, 451, 348, 421, 302, 91, 348, 60, 182, 60, 223, 91, 182, 420, 223, 451, 60.546875, 451, 103, 420, 103, 60, 59, 350.45313, 59, 60)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(8, 7, 6, 9), PackedInt32Array(10, 8, 9, 11), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(13, 12, 14, 15), PackedInt32Array(16, 15, 14, 17), PackedInt32Array(18, 16, 17, 19), PackedInt32Array(18, 19, 20, 21), PackedInt32Array(22, 21, 20, 23, 24)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(28, 28, 35, 480, 734, 476, 731, 31)])
+parsed_geometry_type = 1
+parsed_collision_mask = 4294967041
+agent_radius = 26.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtqtc"]
+size = Vector2(27, 359)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(767, 35)
+
+[sub_resource type="Animation" id="Animation_wyxu7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f1nfj"]
+resource_name = "fade_out"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.93333334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.49019608), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lf7eo"]
+_data = {
+&"RESET": SubResource("Animation_wyxu7"),
+&"fade_out": SubResource("Animation_f1nfj")
+}
 
 [node name="test_level" type="Node2D" unique_id=1474305670]
 
-[node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_acg1w")]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=143590810]
+navigation_polygon = SubResource("NavigationPolygon_x15ge")
 
-[node name="Interactable" parent="." unique_id=1639063259 instance=ExtResource("2_auoac")]
-position = Vector2(250, 87)
+[node name="Floor" type="Polygon2D" parent="NavigationRegion2D" unique_id=2051252302]
+position = Vector2(384, 257)
+color = Color(3.730133e-07, 0, 0.2826803, 1)
+polygon = PackedVector2Array(-384, -256, 384, -256, 384, 256, -384, 256)
+uv = PackedVector2Array(-384, -256, 384, -256, 384, 256, -384, 256)
+
+[node name="Obstacles" type="Node2D" parent="NavigationRegion2D" unique_id=2138877966]
+
+[node name="Obstacle 1" type="StaticBody2D" parent="NavigationRegion2D/Obstacles" unique_id=1462289882]
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Obstacles/Obstacle 1" unique_id=445553814]
+position = Vector2(143.02766, 212.68736)
+scale = Vector2(0.43425545, 6.077089)
+color = Color(3.6098063e-06, 0.54387337, 0.5444329, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Obstacle 1" unique_id=1223663480]
+position = Vector2(142.5, 214.5)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Obstacle 2" type="StaticBody2D" parent="NavigationRegion2D/Obstacles" unique_id=156560312]
+position = Vector2(120, 82)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Obstacles/Obstacle 2" unique_id=1912156583]
+position = Vector2(143.02766, 212.68736)
+scale = Vector2(0.43425545, 6.077089)
+color = Color(3.6098063e-06, 0.54387337, 0.5444329, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Obstacle 2" unique_id=865325764]
+position = Vector2(142.5, 214.5)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Obstacle 3" type="StaticBody2D" parent="NavigationRegion2D/Obstacles" unique_id=1746432815]
+position = Vector2(245, 1)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Obstacles/Obstacle 3" unique_id=321963604]
+position = Vector2(143.02766, 212.68736)
+scale = Vector2(0.43425545, 6.077089)
+color = Color(3.6098063e-06, 0.54387337, 0.5444329, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Obstacle 3" unique_id=683013007]
+position = Vector2(142.5, 214.5)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Obstacle 4" type="StaticBody2D" parent="NavigationRegion2D/Obstacles" unique_id=1125112401]
+position = Vector2(379, 84)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Obstacles/Obstacle 4" unique_id=703221265]
+position = Vector2(143.02766, 212.68736)
+scale = Vector2(0.43425545, 6.077089)
+color = Color(3.6098063e-06, 0.54387337, 0.5444329, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Obstacle 4" unique_id=328119579]
+position = Vector2(142.5, 214.5)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Obstacle 5" type="StaticBody2D" parent="NavigationRegion2D/Obstacles" unique_id=754151166]
+position = Vector2(482, 3)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Obstacles/Obstacle 5" unique_id=764882054]
+position = Vector2(143.02766, 212.68736)
+scale = Vector2(0.43425545, 6.077089)
+color = Color(3.6098063e-06, 0.54387337, 0.5444329, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Obstacle 5" unique_id=478759244]
+position = Vector2(142.5, 214.5)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Walls" type="Node2D" parent="NavigationRegion2D" unique_id=726459059]
+
+[node name="Wall" type="StaticBody2D" parent="NavigationRegion2D/Walls" unique_id=424442006]
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Walls/Wall" unique_id=1624467650]
+position = Vector2(0.020887733, -0.1463415)
+scale = Vector2(0.98955613, 0.85365856)
+color = Color(1, 1, 0.23137255, 1)
+polygon = PackedVector2Array(2, -1, 2, 40, 777.095, 38.82857, 775.07385, -2.1714284)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Walls/Wall" unique_id=1822371984]
+position = Vector2(385.5, 16.5)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Wall2" type="StaticBody2D" parent="NavigationRegion2D/Walls" unique_id=727264152]
+position = Vector2(0, 478)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Walls/Wall2" unique_id=1106534504]
+position = Vector2(0.020887733, -0.1463415)
+scale = Vector2(0.98955613, 0.85365856)
+color = Color(1, 1, 0.23137255, 1)
+polygon = PackedVector2Array(2, -1, 2, 40, 777.095, 38.82857, 775.07385, -2.1714284)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Walls/Wall2" unique_id=1765358444]
+position = Vector2(385.5, 16.5)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Wall3" type="StaticBody2D" parent="NavigationRegion2D/Walls" unique_id=853434029]
+position = Vector2(32, -3)
+rotation = 1.5707964
+scale = Vector2(0.6716022, 1.0000008)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Walls/Wall3" unique_id=1817754372]
+position = Vector2(0.020887733, -0.1463415)
+scale = Vector2(0.98955613, 0.85365856)
+color = Color(1, 1, 0.23137255, 1)
+polygon = PackedVector2Array(2, -1, 2, 40, 777.095, 38.82857, 775.07385, -2.1714284)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Walls/Wall3" unique_id=1040458265]
+position = Vector2(385.5, 16.5)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Wall4" type="StaticBody2D" parent="NavigationRegion2D/Walls" unique_id=900162110]
+position = Vector2(768, -5)
+rotation = 1.5707964
+scale = Vector2(0.6716022, 1.0000008)
+collision_mask = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D/Walls/Wall4" unique_id=1266601300]
+position = Vector2(0.020887733, -0.1463415)
+scale = Vector2(0.98955613, 0.85365856)
+color = Color(1, 1, 0.23137255, 1)
+polygon = PackedVector2Array(2, -1, 2, 40, 777.095, 38.82857, 775.07385, -2.1714284)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Walls/Wall4" unique_id=1649852116]
+position = Vector2(385.5, 16.5)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_acg1w")]
+position = Vector2(81, 64)
+
+[node name="Aion" parent="." unique_id=760743112 node_paths=PackedStringArray("patrol_points", "room_transition") instance=ExtResource("7_f1nfj")]
+position = Vector2(82, 149)
+patrol_points = [NodePath("../PatrolPoints/Patrol1"), NodePath("../PatrolPoints/Patrol2"), NodePath("../PatrolPoints/Patrol3"), NodePath("../PatrolPoints/Patrol4"), NodePath("../PatrolPoints/Patrol5"), NodePath("../PatrolPoints/Patrol6")]
+room_transition = NodePath("../Transition")
 
 [node name="Clock" parent="." unique_id=806657091 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
-position = Vector2(97, 261)
+position = Vector2(183, 55)
 clock_ui = NodePath("../ClockUI")
 
 [node name="Clock3" parent="." unique_id=306946656 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
-position = Vector2(202, 399)
+position = Vector2(593, 53)
 clock_ui = NodePath("../ClockUI")
 
 [node name="Clock2" parent="." unique_id=453300410 node_paths=PackedStringArray("clock_ui") instance=ExtResource("3_mrjf7")]
-position = Vector2(47, 384)
+position = Vector2(493, 460)
 clock_ui = NodePath("../ClockUI")
+
+[node name="Door" parent="." unique_id=1651037008 instance=ExtResource("6_wyxu7")]
+position = Vector2(701, 52)
 
 [node name="ClockUI" parent="." unique_id=2013359919 node_paths=PackedStringArray("player") instance=ExtResource("4_kkyfs")]
 player = NodePath("../Player")
 
-[node name="PuzzleManager" type="Node" parent="." unique_id=1648785215 node_paths=PackedStringArray("clock_1", "clock_2", "clock_3")]
+[node name="PuzzleManager" type="Node" parent="." unique_id=1648785215 node_paths=PackedStringArray("clock_1", "clock_2", "clock_3", "exit_door", "aion")]
 script = ExtResource("5_kkiod")
 clock_1 = NodePath("../Clock")
 clock_2 = NodePath("../Clock2")
 clock_3 = NodePath("../Clock3")
+exit_door = NodePath("../Door")
+aion = NodePath("../Aion")
+
+[node name="PatrolPoints" type="Node2D" parent="." unique_id=1373679014]
+
+[node name="Patrol1" type="Marker2D" parent="PatrolPoints" unique_id=186216547]
+position = Vector2(68, 437)
+
+[node name="Patrol2" type="Marker2D" parent="PatrolPoints" unique_id=960937982]
+position = Vector2(192, 77)
+
+[node name="Patrol3" type="Marker2D" parent="PatrolPoints" unique_id=2008465687]
+position = Vector2(315, 441)
+
+[node name="Patrol4" type="Marker2D" parent="PatrolPoints" unique_id=827093290]
+position = Vector2(433, 75)
+
+[node name="Patrol5" type="Marker2D" parent="PatrolPoints" unique_id=430696599]
+position = Vector2(571, 442)
+
+[node name="Patrol6" type="Marker2D" parent="PatrolPoints" unique_id=2129525039]
+position = Vector2(686, 143)
+
+[node name="Transition" type="CanvasLayer" parent="." unique_id=2112735713]
+layer = 100
+script = ExtResource("7_lf7eo")
+
+[node name="FadeRect" type="ColorRect" parent="Transition" unique_id=342545652]
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=1009056427]
+libraries/ = SubResource("AnimationLibrary_lf7eo")
+
+[node name="ResetSound" type="AudioStreamPlayer" parent="Transition" unique_id=1559599191]
