@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cwrujvtpresw7"
+path="res://.godot/imported/awakening.dialogue-7fda26613ff71e3584977ce57489f716.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter 1/awakening.dialogue"
+dest_files=["res://.godot/imported/awakening.dialogue-7fda26613ff71e3584977ce57489f716.tres"]
+
+[params]
+
+defaults=true

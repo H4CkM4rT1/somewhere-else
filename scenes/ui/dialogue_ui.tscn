@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bqnajw8xu0onf"]
+
+[ext_resource type="Script" uid="uid://lp5yh6gk7g2y" path="res://scenes/ui/dialogue_ui.gd" id="1_sd0pw"]
+[ext_resource type="Texture2D" uid="uid://drtuwan12smx2" path="res://sprites/aion_netral.png" id="1_y3syv"]
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1337314517]
+layer = 20
+script = ExtResource("1_sd0pw")
+
+[node name="Interface" type="Control" parent="." unique_id=287183288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueBox" type="Panel" parent="Interface" unique_id=2144417085]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -180.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Portrait" type="TextureRect" parent="Interface/DialogueBox" unique_id=1506806991]
+layout_mode = 0
+offset_top = -219.0
+offset_right = 266.0
+texture = ExtResource("1_y3syv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeakerName" type="Label" parent="Interface/DialogueBox" unique_id=1139039096]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 12.0
+offset_right = 79.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 24
+text = "Aion"
+
+[node name="DialogueText" type="RichTextLabel" parent="Interface/DialogueBox" unique_id=709916020]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 37.0
+offset_top = 45.0
+offset_right = -135.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "A visitor!!"
+scroll_active = false
+
+[node name="ContinueHint" type="Label" parent="Interface/DialogueBox" unique_id=326336131]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -26.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+text = "\"Space\""
+
+[node name="TypewriterTimer" type="Timer" parent="." unique_id=798285382]
+wait_time = 0.035

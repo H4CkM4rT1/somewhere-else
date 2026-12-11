@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ceh7uxe8stwcd"]
+
+[ext_resource type="Script" uid="uid://b7secp43ncwp2" path="res://scenes/rooms/dialogue_test.gd" id="1_4p4oi"]
+[ext_resource type="Resource" uid="uid://cwrujvtpresw7" path="res://dialogues/chapter 1/awakening.dialogue" id="2_h86ch"]
+[ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_50jbq"]
+
+[node name="DialogueTest" type="Node2D" unique_id=205074791]
+script = ExtResource("1_4p4oi")
+dialogue_resource = ExtResource("2_h86ch")
+custom_balloon = ExtResource("3_50jbq")
