@@ -20,6 +20,11 @@ class_name DialogueManagerExampleBalloon extends CanvasLayer
 ## The action to use to skip typing the dialogue
 @export var skip_action: StringName = &"ui_cancel"
 
+#mine
+@export_group("Character Style")
+@export var aion_style: StyleBoxTexture
+@export var koho_style: StyleBoxTexture
+
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
 
@@ -58,6 +63,9 @@ var mutation_cooldown: Timer = Timer.new()
 ## The base balloon anchor
 @onready var balloon: Control = %Balloon
 
+#mine
+@onready var dialogue_panel: PanelContainer = $%DialoguePanel
+
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
 
@@ -86,15 +94,6 @@ func _ready() -> void:
 		if not is_instance_valid(dialogue_resource):
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
 		start()
-
-	# EXAMPLE MESSAGE
-	var warning: Button = Button.new()
-	warning.text = DMConstants.translate("This is an example balloon. Create your own balloon in 'Project > Tools > Dialogue > Create Balloon...'")
-	warning.disabled = true
-	warning.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	balloon.add_child(warning)
-	balloon.move_child(warning, 0)
-	# /EXAMPLE MESSAGE
 
 
 func _process(_delta: float) -> void:
@@ -141,6 +140,7 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
+	update_character_style(dialogue_line.character)
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -175,6 +175,39 @@ func apply_dialogue_line() -> void:
 		is_waiting_for_input = true
 		balloon.focus_mode = Control.FOCUS_ALL
 		balloon.grab_focus()
+
+#mine
+func update_character_style(character: String) -> void:
+	var text_color: Color = Color.WHITE
+	
+	match character:
+		"Aion":
+			dialogue_panel.add_theme_stylebox_override(
+				"panel", aion_style
+			)
+			text_color = Color("#12343D")
+		
+		"Koho":
+			dialogue_panel.add_theme_stylebox_override(
+				"panel", koho_style
+			)
+			text_color = Color("#111111")
+		
+		"???":
+			dialogue_panel.add_theme_stylebox_override(
+				"panel", koho_style
+			)
+			text_color = Color("#111111")
+		_:
+			dialogue_panel.remove_theme_stylebox_override("panel")
+		
+	character_label.add_theme_color_override(
+		"default_color", text_color
+	)
+	dialogue_label.add_theme_color_override(
+		"default_color", text_color
+	)
+	progress.color = text_color
 
 
 ## Go to the next line
