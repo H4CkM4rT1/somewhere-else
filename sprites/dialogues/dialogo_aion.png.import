@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drtuwan12smx2"
-path="res://.godot/imported/aion_netral.png-a1880902fc72543c779a24d7556d7f78.ctex"
+uid="uid://ydlhfv7lbpha"
+path="res://.godot/imported/dialogo_aion.png-ddb09bea38f24504d1980cf98db18d6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/aion_netral.png"
-dest_files=["res://.godot/imported/aion_netral.png-a1880902fc72543c779a24d7556d7f78.ctex"]
+source_file="res://sprites/dialogues/dialogo_aion.png"
+dest_files=["res://.godot/imported/dialogo_aion.png-ddb09bea38f24504d1980cf98db18d6c.ctex"]
 
 [params]
 

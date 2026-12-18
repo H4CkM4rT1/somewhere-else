@@ -5,6 +5,19 @@
 [ext_resource type="StyleBox" uid="uid://psim8o4qguso" path="res://dialogues/koho_style.tres" id="2_8l3pa"]
 [ext_resource type="StyleBox" uid="uid://j17ytq7riehl" path="res://dialogues/aion_style.tres" id="2_gal3y"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="2_ii3xr"]
+[ext_resource type="Texture2D" uid="uid://dfo75g8bcpjbt" path="res://sprites/koho/koho.png" id="4_1maa5"]
+[ext_resource type="Texture2D" uid="uid://b8m48i7i6ybsq" path="res://sprites/koho/koho_arrogante.png" id="5_2du0t"]
+[ext_resource type="Texture2D" uid="uid://be85todolx0xi" path="res://sprites/koho/koho_confundida.png" id="6_r65j3"]
+[ext_resource type="Texture2D" uid="uid://du7455o7wael2" path="res://sprites/koho/koho_enojada.png" id="7_apx8l"]
+[ext_resource type="Texture2D" uid="uid://cme5no0xalqcj" path="res://sprites/koho/koho_incomoda.png" id="8_65pr1"]
+[ext_resource type="Texture2D" uid="uid://ddrqr1l5j576v" path="res://sprites/koho/koho_orgullosa.png" id="9_8jckw"]
+[ext_resource type="Texture2D" uid="uid://c3rh0a0l3f6v8" path="res://sprites/koho/koho_sorprendida.png" id="10_hbqc6"]
+[ext_resource type="Texture2D" uid="uid://cwujc8ewaq1ar" path="res://sprites/koho/koho_taiyaki.png" id="11_sr3y4"]
+[ext_resource type="Texture2D" uid="uid://m8mbwfdyoyc0" path="res://sprites/aion/aion_angry.png" id="12_nwujf"]
+[ext_resource type="Texture2D" uid="uid://tuhkn4nflp41" path="res://sprites/aion/aion_confused.png" id="13_5gown"]
+[ext_resource type="Texture2D" uid="uid://dhbkngcp2vwuj" path="res://sprites/aion/aion_excited.png" id="14_af5jj"]
+[ext_resource type="Texture2D" uid="uid://bcomtibkt5qlt" path="res://sprites/aion/aion_happy.png" id="15_yceu8"]
+[ext_resource type="Texture2D" uid="uid://de5bcqeeg1mwy" path="res://sprites/aion/aion_netral.png" id="16_gt7d1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -116,13 +129,26 @@ _data = {
 [node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
 layer = 100
 script = ExtResource("1_ii3xr")
-start_from_cue = null
-auto_start = null
-will_block_other_input = null
-next_action = null
-skip_action = null
 aion_style = ExtResource("2_gal3y")
 koho_style = ExtResource("2_8l3pa")
+koho_portraits = Dictionary[String, Texture2D]({
+"angry": ExtResource("7_apx8l"),
+"arrogant": ExtResource("5_2du0t"),
+"confused": ExtResource("6_r65j3"),
+"neutral": ExtResource("4_1maa5"),
+"proud": ExtResource("9_8jckw"),
+"surprised": ExtResource("10_hbqc6"),
+"taiyaki": ExtResource("11_sr3y4"),
+"uncomfortable": ExtResource("8_65pr1")
+})
+aion_portraits = Dictionary[String, Texture2D]({
+"angry": ExtResource("12_nwujf"),
+"confused": ExtResource("13_5gown"),
+"excited": ExtResource("14_af5jj"),
+"happy": ExtResource("15_yceu8"),
+"neutral": ExtResource("16_gt7d1")
+})
+koho_size = Vector2(300, 700)
 
 [node name="Balloon" type="Control" parent="." unique_id=154399927]
 unique_name_in_owner = true
@@ -133,6 +159,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
+
+[node name="Portrait" type="TextureRect" parent="Balloon" unique_id=637235026]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 294.0
+offset_bottom = 584.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KohoPosition" type="Marker2D" parent="Balloon" unique_id=1609570775]
+unique_name_in_owner = true
+position = Vector2(821, 130)
+
+[node name="AionPosition" type="Marker2D" parent="Balloon" unique_id=1099342484]
+unique_name_in_owner = true
+position = Vector2(95, 200)
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1302081376]
 layout_mode = 1
@@ -201,6 +244,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 

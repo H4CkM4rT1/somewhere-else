@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5tj28dj0po4c"
-path="res://.godot/imported/dialogo_koho.png-82da62c3e7d0e62f5d061acf31dc5a65.ctex"
+uid="uid://dfo75g8bcpjbt"
+path="res://.godot/imported/koho.png-e3d8ef6eff2b403d5808be0a57a08422.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/dialogo_koho.png"
-dest_files=["res://.godot/imported/dialogo_koho.png-82da62c3e7d0e62f5d061acf31dc5a65.ctex"]
+source_file="res://sprites/koho/koho.png"
+dest_files=["res://.godot/imported/koho.png-e3d8ef6eff2b403d5808be0a57a08422.ctex"]
 
 [params]
 

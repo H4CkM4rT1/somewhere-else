@@ -1,4 +1,4 @@
-class_name DialogueManagerExampleBalloon extends CanvasLayer
+class_name SomewhereElseBalloon extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
 
@@ -24,6 +24,13 @@ class_name DialogueManagerExampleBalloon extends CanvasLayer
 @export_group("Character Style")
 @export var aion_style: StyleBoxTexture
 @export var koho_style: StyleBoxTexture
+var portrait_tween: Tween
+
+@export_group("Character Portraits")
+@export var koho_portraits: Dictionary[String, Texture2D] = {}
+@export var aion_portraits: Dictionary[String, Texture2D] = {}
+@export var koho_size: Vector2 = Vector2(300, 400)
+@export var aion_size: Vector2 = Vector2(250, 250)
 
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
@@ -65,6 +72,9 @@ var mutation_cooldown: Timer = Timer.new()
 
 #mine
 @onready var dialogue_panel: PanelContainer = $%DialoguePanel
+@onready var portrait: TextureRect = $%Portrait
+@onready var aion_position: Marker2D = $%AionPosition
+@onready var koho_position: Marker2D = $%KohoPosition
 
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
@@ -141,12 +151,28 @@ func apply_dialogue_line() -> void:
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
 	update_character_style(dialogue_line.character)
+	update_character_portrait()
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
 
 	responses_menu.hide()
 	responses_menu.responses = dialogue_line.responses
+	
+	if portrait_tween and portrait_tween.is_valid():
+		portrait_tween.kill()
+	
+	portrait.modulate.a = 1.0
+	portrait.scale = Vector2.ONE
+	
+	update_character_style(dialogue_line.character)
+	update_character_portrait()
+	
+	if dialogue_line.has_tag("animation"):
+		animate_portrait(
+			dialogue_line.get_tag_value("animation")
+		)
+	
 
 	# Show our balloon
 	balloon.show()
@@ -208,6 +234,121 @@ func update_character_style(character: String) -> void:
 		"default_color", text_color
 	)
 	progress.color = text_color
+
+func update_character_portrait() -> void:
+	var character: String = dialogue_line.character
+	var expression: String = "neutral"
+	
+	if dialogue_line.has_tag("expression"):
+		expression = dialogue_line.get_tag_value("expression")
+	
+	var portraits: Dictionary[String, Texture2D] = {}
+	
+	match character:
+		"Koho":
+			portraits = koho_portraits
+			portrait.size = koho_size
+			portrait.position = koho_position.position
+		
+		"???":
+			portraits = koho_portraits
+			portrait.size = koho_size
+			portrait.position = koho_position.position
+		
+		"Aion":
+			portraits = aion_portraits
+			portrait.size = aion_size
+			portrait.position = aion_position.position
+		
+		_:
+			portrait.hide()
+			return
+	
+	portrait.texture = portraits.get(
+		expression,
+		portrait.get("neutral")
+	)
+	portrait.visible = portrait.texture != null
+
+#Animation mine
+func animate_portrait(animation: String) -> void:
+	if not portrait.visible:
+		return
+	
+	var original_position: Vector2 = portrait.position
+	
+	match animation:
+		"bounce":
+			portrait_tween = create_tween()
+			
+			portrait_tween.tween_property(
+				portrait,
+				"position:y",
+				original_position.y - 65,
+				0.20
+			).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			
+			portrait_tween.tween_property(
+				portrait,
+				"position:y",
+				original_position.y,
+				0.20
+			).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		
+		"shake":
+			portrait_tween = create_tween()
+			
+			for i in range(3):
+				portrait_tween.tween_property(
+					portrait,
+					"position:x",
+					original_position.x -15,
+					0.05
+				)
+				
+				portrait_tween.tween_property(
+					portrait,
+					"position:x",
+					original_position.x + 15,
+					0.05
+				)
+				
+				portrait_tween.tween_property(
+					portrait,
+					"position:x",
+					original_position.x,
+					0.05
+				)
+		
+		"fade":
+			portrait_tween = create_tween()
+			portrait.modulate.a = 0.0
+			
+			portrait_tween.tween_property(
+				portrait,
+				"modulate:a",
+				1.0,
+				0.6
+			)
+		
+		"pop":
+			portrait_tween = create_tween()
+			
+			portrait.pivot_offset = portrait.size / 2.0
+			
+			portrait_tween.tween_property(
+				portrait,
+				"scale",
+				Vector2(1.25, 1.25),
+				0.12
+			).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			
+			portrait_tween.tween_property(
+				portrait,
+				"scale",
+				Vector2.ONE,
+				0.18
+			).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Go to the next line
