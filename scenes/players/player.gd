@@ -3,7 +3,8 @@ extends CharacterBody2D
 enum State {
 	NORMAL,
 	PUZZLE,
-	CAUGHT
+	CAUGHT,
+	DIALOGUE
 }
 
 var current_state: State = State.NORMAL
@@ -11,9 +12,16 @@ var current_state: State = State.NORMAL
 @onready var interaction_area: Area2D = $InteractionArea
 var nearby_interactables: Array[Interactable] = []
 var current_interactable: Interactable = null
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+var facing_direction = "down"
 
 
 func _physics_process(_delta: float) -> void:
+	if current_state == State.DIALOGUE:
+		velocity = Vector2.ZERO
+		update_animation(Vector2.ZERO)
+		return
+	
 	if current_state == State.CAUGHT:
 		velocity = Vector2.ZERO
 		return
@@ -25,10 +33,13 @@ func _physics_process(_delta: float) -> void:
 			velocity = direction * speed
 	
 			move_and_slide()
+			update_animation(direction)
 			update_interactable()
 		
 		State.PUZZLE:
 			velocity = Vector2.ZERO
+			
+			update_animation(Vector2.ZERO)
 
 
 func _on_interaction_area_area_entered(area: Area2D) -> void:
@@ -63,6 +74,9 @@ func update_interactable() -> void:
 			current_interactable.show_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if current_state == State.DIALOGUE:
+		return
+	
 	if current_state == State.CAUGHT:
 		return
 	
@@ -89,3 +103,31 @@ func exit_puzzle() -> void:
 func get_caught() -> void:
 	current_state = State.CAUGHT
 	velocity = Vector2.ZERO
+
+func update_animation(direction: Vector2) -> void:
+	if direction != Vector2.ZERO:
+	
+		if abs(direction.x) > abs(direction.y):
+			if direction.x > 0:
+				facing_direction = "right"
+			else:
+				facing_direction = "left"
+		
+		else:
+			if direction.y > 0:
+				facing_direction = "down"
+			else:
+				facing_direction = "up"
+		
+		animated_sprite.play("walk_" + facing_direction)
+	
+	else:
+		animated_sprite.play("idle_" + facing_direction)
+
+func enter_dialogue() -> void:
+	current_state = State.DIALOGUE
+	velocity = Vector2.ZERO
+	update_animation(Vector2.ZERO)
+
+func exit_dialogue() -> void:
+	current_state = State.NORMAL

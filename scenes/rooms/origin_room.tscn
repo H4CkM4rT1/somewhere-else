@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://7leifbscxf1g"]
+
+[ext_resource type="Texture2D" uid="uid://bvib72tjsysel" path="res://sprites/enviroments/origin_floor.png" id="1_8d60q"]
+[ext_resource type="Script" uid="uid://cs5m71s400a87" path="res://scenes/rooms/origin_room.gd" id="1_y1ohc"]
+[ext_resource type="Resource" uid="uid://cwrujvtpresw7" path="res://dialogues/chapter 1/awakening.dialogue" id="2_0a0jg"]
+[ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="2_xtvue"]
+[ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_hqraq"]
+[ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_km660"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(416, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(416, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtqtc"]
+size = Vector2(16, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndsek"]
+size = Vector2(16, 256)
+
+[sub_resource type="Animation" id="Animation_xtvue"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition/WhiteFlash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8d60q"]
+resource_name = "awakening"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition/WhiteFlash:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xtvue"]
+_data = {
+&"RESET": SubResource("Animation_xtvue"),
+&"awakening": SubResource("Animation_8d60q")
+}
+
+[node name="OriginRoom" type="Node2D" unique_id=1556576750]
+script = ExtResource("1_y1ohc")
+dialogue_resource = ExtResource("2_0a0jg")
+custom_ballon = ExtResource("3_km660")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=193916696]
+collision_mask = 0
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=2077361965]
+position = Vector2(0, -136)
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls" unique_id=488183996]
+position = Vector2(0, 136)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" unique_id=877343619]
+position = Vector2(-200, 0)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" unique_id=1942056241]
+position = Vector2(200, 0)
+shape = SubResource("RectangleShape2D_ndsek")
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=310102952]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("1_8d60q")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 256)
+
+[node name="Player" parent="." unique_id=911484585 instance=ExtResource("2_xtvue")]
+position = Vector2(0, 64)
+
+[node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_hqraq")]
+position = Vector2(0, -128)
+is_locked = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2009956114]
+zoom = Vector2(2, 2)
+
+[node name="Transition" type="CanvasLayer" parent="." unique_id=1101725858]
+
+[node name="WhiteFlash" type="ColorRect" parent="Transition" unique_id=438408962]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1592966083]
+libraries/ = SubResource("AnimationLibrary_xtvue")

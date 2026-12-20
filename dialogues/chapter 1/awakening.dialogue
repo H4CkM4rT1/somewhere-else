@@ -1,22 +1,24 @@
-~ awakening
+~ before_birth
 
-???: hi [#expression=proud] [#animation=bounce]
-Aion: hi [#expression=happy] [#animation=bounce]
-???: hello [#expression=neutral] [#animation=shake]
-Aion: hello [#expression=neutral] [#animation=shake]
-???: how are you [#expression=neutral] [#animation=fade]
-Aion: how are you [#expression=neutral] [#animation=fade]
-???: like [#expression=neutral] [#animation=pop]
-Aion: Like [#expression=neutral] [#animation=pop]
- : A long time ago...
+ : A long time ago..
  : In a certain place, at a certain point in the time, within a certain universe...
  : A little error caused by the gentle, unintented flutter of a butterfly's wings...
+ : It gave birth to a being destined to forever alter the fate of that universe 
+
+=> END
+
+~ awakening
+
  : The humanoid creature was nothing more than a blank canvas
  : Devoid of color, memories, or even the faintest spark
  : Yet, upon coming into existence, she felt nothing but an overwhelming desire to have everything at her disposal
  : A desire as beautiful as it was destructive
  : And so, barely a minute after her birth, she uttered her very first words
-???: I want it all [#expression=taiyaki]
+???: I want it all 
+
+=> END
+
+~ interruption1
 : Those words were the manifestation of her sole purpose in life: to rule everything
 : An existence such as hers...
 ???: There's been this annoying voice in my head for a while now...
