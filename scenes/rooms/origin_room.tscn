@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="2_xtvue"]
 [ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_hqraq"]
 [ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_km660"]
+[ext_resource type="PackedScene" uid="uid://gfujhtu80lsn" path="res://scenes/rooms/waiting_room.tscn" id="7_0a0jg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
 size = Vector2(416, 16)
@@ -93,6 +94,7 @@ position = Vector2(0, 64)
 
 [node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_hqraq")]
 position = Vector2(0, -128)
+next_room = ExtResource("7_0a0jg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2009956114]
 zoom = Vector2(2, 2)
@@ -108,3 +110,15 @@ grow_vertical = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1592966083]
 libraries/ = SubResource("AnimationLibrary_xtvue")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=537601170]
+layer = -2
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1332344872]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

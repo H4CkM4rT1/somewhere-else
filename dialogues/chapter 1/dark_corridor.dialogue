@@ -1,0 +1,31 @@
+~ corridor_1
+Aion: You know, being alone for so long isn't particularly fun.
+Aion: Fortunately, I have a perfectly organized daily routine to keep myself occupied. [#expression=happu]
+Koho: What kind of routine?
+=> END
+
+~ corridor_2
+Aion: At four o'clock, I have my tea
+Koho: What's tea? [#expression=confused]
+Aion: It's like water but with personality. [#expression=happy]
+Koho: Ohhh... [#expression=surprised]
+=> END
+
+~ corridor_3
+Aion: At six o'clock, I count all my money.
+=> END
+
+~ corridor_4
+Aion: At nine o'clock, I count the passing time until I get bored.
+Koho: And what do you do when you get bored?
+Aion: I count how long it took me to get bored.
+Koho: Fascinating. [#expression=proud]
+Aion: I know! [#expression=happy] [#animation=bounce]
+=> END
+
+~ corridor_5
+Aion: And at twelve o'clock, I practice VMNCVXOISES
+Koho: What's VMNCVXOISES? [#expression=confused] [#animation=shake]
+Aion: ... [#animation=fade]
+Aion: Oh, look! We're almost there! [#expression=excited] [#animation=pop]
+=> END

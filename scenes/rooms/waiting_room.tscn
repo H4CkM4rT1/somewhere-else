@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ybxisdv6nu7" path="res://scenes/cinematics/waiting_chairs.tscn" id="4_viq61"]
 [ext_resource type="PackedScene" uid="uid://dv5t3vxacdywr" path="res://scenes/cinematics/waiting_chairs_1.tscn" id="5_5l4pl"]
 [ext_resource type="PackedScene" uid="uid://62ca2uejgcgg" path="res://scenes/cinematics/queue_display.tscn" id="6_w7byd"]
+[ext_resource type="PackedScene" uid="uid://csosj8k7cbf5k" path="res://scenes/rooms/dark_corridor.tscn" id="13_kj35b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
 size = Vector2(257.5, 32.25)
@@ -219,6 +220,7 @@ position = Vector2(0.99999994, -83.99999)
 
 [node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_sqbqc")]
 position = Vector2(0, -192)
+next_room = ExtResource("13_kj35b")
 
 [node name="EncounterTrigger" type="Area2D" parent="." unique_id=838634023]
 collision_layer = 0

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Somewhere Else"
-run/main_scene="uid://gfujhtu80lsn"
+run/main_scene="uid://07b43pkulc8i"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 DialogueManager="*uid://c3rodes2l3gxb"
+SceneTransition="*uid://b1vlpvqige3ne"
 
 [dialogue_manager]
 
@@ -81,7 +82,7 @@ dialogue_advance={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogues/chapter 1/awakening.dialogue", "res://dialogues/chapter 1/waiting_room.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogues/chapter 1/awakening.dialogue", "res://dialogues/chapter 1/waiting_room.dialogue", "res://dialogues/chapter 1/dark_corridor.dialogue")
 
 [layer_names]
 

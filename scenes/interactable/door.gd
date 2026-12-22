@@ -5,15 +5,16 @@ class_name Door
 @export var next_room: PackedScene
 
 func interact() -> void:
-	if is_locked:
-		print("la puerta es cerrada")
+	if is_locked or SceneTransition.is_transitioning:
 		return
-		
-	if next_room != null:
-		get_tree().change_scene_to_packed(next_room)
-	else:
-		print("entrando a la siguiente habitacion")
+	
+	
+	var player = get_tree().get_first_node_in_group("player")
+	
+	if is_instance_valid(player):
+		player.enter_dialogue()
+	
+	SceneTransition.change_room(next_room)
 
 func unlock() -> void:
 	is_locked = false
-	print("La puerta se ha desbloqueado")

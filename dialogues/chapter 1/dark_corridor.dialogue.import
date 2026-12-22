@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dcwa7pis82faq"
+path="res://.godot/imported/dark_corridor.dialogue-83885f493b33164106edf2dcc403477a.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter 1/dark_corridor.dialogue"
+dest_files=["res://.godot/imported/dark_corridor.dialogue-83885f493b33164106edf2dcc403477a.tres"]
+
+[params]
+
+defaults=true
