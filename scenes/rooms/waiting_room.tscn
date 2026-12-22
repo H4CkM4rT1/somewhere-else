@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://gfujhtu80lsn"]
+
+[ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_77ryx"]
+[ext_resource type="Script" uid="uid://c5lsahsjryefl" path="res://scenes/rooms/waiting_room.gd" id="1_dyyst"]
+[ext_resource type="Resource" uid="uid://clao1s24tg444" path="res://dialogues/chapter 1/waiting_room.dialogue" id="2_kj35b"]
+[ext_resource type="Texture2D" uid="uid://brhcu3m7drlmi" path="res://sprites/enviroments/waiting_floor.png" id="2_sqbqc"]
+[ext_resource type="PackedScene" uid="uid://dtwpamerq2s7s" path="res://scenes/cinematics/floating_clock.tscn" id="3_46kqc"]
+[ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_hj7gb"]
+[ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_sqbqc"]
+[ext_resource type="PackedScene" uid="uid://cs5gggtx2kh0u" path="res://scenes/characters/aion_npc.tscn" id="4_7pw1n"]
+[ext_resource type="Texture2D" uid="uid://dkbq5d25dhloj" path="res://sprites/enviroments/nubes1.jpg" id="4_dyyst"]
+[ext_resource type="PackedScene" uid="uid://b8ybxisdv6nu7" path="res://scenes/cinematics/waiting_chairs.tscn" id="4_viq61"]
+[ext_resource type="PackedScene" uid="uid://dv5t3vxacdywr" path="res://scenes/cinematics/waiting_chairs_1.tscn" id="5_5l4pl"]
+[ext_resource type="PackedScene" uid="uid://62ca2uejgcgg" path="res://scenes/cinematics/queue_display.tscn" id="6_w7byd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(257.5, 32.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(36.5, 222.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtqtc"]
+size = Vector2(83, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndsek"]
+size = Vector2(38.5, 607.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwxsa"]
+size = Vector2(136, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crd5m"]
+size = Vector2(36.5, 409.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vorm"]
+size = Vector2(589, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qoyxk"]
+size = Vector2(157.5, 39)
+
+[node name="WaitingRoom" type="Node2D" unique_id=1507127896]
+script = ExtResource("1_dyyst")
+dialogue_resource = ExtResource("2_kj35b")
+custom_balloon = ExtResource("3_hj7gb")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1196376207]
+layer = -1
+
+[node name="Sky" type="TextureRect" parent="Background" unique_id=1911915842]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dyyst")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainFloor" type="Sprite2D" parent="." unique_id=2115992075]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("2_sqbqc")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 384)
+
+[node name="PathFloor" type="Sprite2D" parent="." unique_id=1670165864]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 512)
+texture = ExtResource("2_sqbqc")
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 640)
+
+[node name="PathFloor2" type="Sprite2D" parent="." unique_id=709369634]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 926)
+texture = ExtResource("2_sqbqc")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1699983346]
+collision_mask = 0
+
+[node name="Wall" type="CollisionShape2D" parent="Walls" unique_id=2141338664]
+position = Vector2(0.25, 1037.75)
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=325843248]
+position = Vector2(-146, 941.625)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=131758195]
+position = Vector2(146, 941)
+shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=39013627]
+position = Vector2(-122.5, 815)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=1589136947]
+position = Vector2(122, 815)
+shape = SubResource("RectangleShape2D_rtqtc")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=1225464]
+position = Vector2(-99.75, 496.75)
+shape = SubResource("RectangleShape2D_ndsek")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls" unique_id=1961516861]
+position = Vector2(99, 495)
+shape = SubResource("RectangleShape2D_ndsek")
+
+[node name="Wall7" type="CollisionShape2D" parent="Walls" unique_id=1443358079]
+position = Vector2(-187, 207)
+shape = SubResource("RectangleShape2D_bwxsa")
+
+[node name="Wall8" type="CollisionShape2D" parent="Walls" unique_id=747983859]
+position = Vector2(186, 207)
+shape = SubResource("RectangleShape2D_bwxsa")
+
+[node name="Wall9" type="CollisionShape2D" parent="Walls" unique_id=894360145]
+position = Vector2(-273.75, 13.75)
+shape = SubResource("RectangleShape2D_crd5m")
+
+[node name="Wall10" type="CollisionShape2D" parent="Walls" unique_id=559721504]
+position = Vector2(275, 12)
+shape = SubResource("RectangleShape2D_crd5m")
+
+[node name="Wall11" type="CollisionShape2D" parent="Walls" unique_id=1391790540]
+position = Vector2(2.5, -207.5)
+shape = SubResource("RectangleShape2D_1vorm")
+
+[node name="Decoration" type="Node2D" parent="." unique_id=271453035]
+
+[node name="FloatingClocks" type="Node2D" parent="Decoration" unique_id=1698711563]
+
+[node name="FloatingClock" parent="Decoration/FloatingClocks" unique_id=531792537 instance=ExtResource("3_46kqc")]
+position = Vector2(450, 44.999996)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock2" parent="Decoration/FloatingClocks" unique_id=170873149 instance=ExtResource("3_46kqc")]
+position = Vector2(-428, -5.0000153)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock3" parent="Decoration/FloatingClocks" unique_id=344467149 instance=ExtResource("3_46kqc")]
+position = Vector2(241, 333)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock4" parent="Decoration/FloatingClocks" unique_id=663436226 instance=ExtResource("3_46kqc")]
+position = Vector2(-207.00003, -267.99994)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock5" parent="Decoration/FloatingClocks" unique_id=1911677661 instance=ExtResource("3_46kqc")]
+position = Vector2(299, 553)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock6" parent="Decoration/FloatingClocks" unique_id=1657258105 instance=ExtResource("3_46kqc")]
+position = Vector2(-173, 463)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock7" parent="Decoration/FloatingClocks" unique_id=1469143034 instance=ExtResource("3_46kqc")]
+position = Vector2(-324, 690)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock8" parent="Decoration/FloatingClocks" unique_id=152566357 instance=ExtResource("3_46kqc")]
+position = Vector2(224, 888)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock9" parent="Decoration/FloatingClocks" unique_id=1242742035 instance=ExtResource("3_46kqc")]
+position = Vector2(-375, 298)
+scale = Vector2(0.2, 0.2)
+
+[node name="FloatingClock10" parent="Decoration/FloatingClocks" unique_id=1178465319 instance=ExtResource("3_46kqc")]
+position = Vector2(162, -266)
+scale = Vector2(0.2, 0.2)
+
+[node name="WaitingChairss" type="Node2D" parent="Decoration" unique_id=1866289943]
+
+[node name="WaitingChairs" parent="Decoration/WaitingChairss" unique_id=1924163064 instance=ExtResource("4_viq61")]
+position = Vector2(-203, -60.999996)
+scale = Vector2(0.1, 0.1)
+
+[node name="WaitingChairs2" parent="Decoration/WaitingChairss" unique_id=375031995 instance=ExtResource("4_viq61")]
+position = Vector2(-196, 20.999996)
+scale = Vector2(0.1, 0.1)
+
+[node name="WaitingChairs3" parent="Decoration/WaitingChairss" unique_id=1068035689 instance=ExtResource("4_viq61")]
+position = Vector2(-195, 105)
+scale = Vector2(0.1, 0.1)
+
+[node name="WaitingChairs1" parent="Decoration/WaitingChairss" unique_id=1830347410 instance=ExtResource("5_5l4pl")]
+position = Vector2(202.99998, -60.999996)
+scale = Vector2(0.1, 0.1)
+
+[node name="WaitingChairs4" parent="Decoration/WaitingChairss" unique_id=530536982 instance=ExtResource("5_5l4pl")]
+position = Vector2(200, 23)
+scale = Vector2(0.1, 0.1)
+
+[node name="WaitingChairs5" parent="Decoration/WaitingChairss" unique_id=320789989 instance=ExtResource("5_5l4pl")]
+position = Vector2(203, 104)
+scale = Vector2(0.1, 0.1)
+
+[node name="QueueDisplay" parent="Decoration" unique_id=374065652 instance=ExtResource("6_w7byd")]
+position = Vector2(76.99997, -191)
+scale = Vector2(0.4, 0.4)
+
+[node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_77ryx")]
+position = Vector2(0, 996)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1532850890]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+
+[node name="AionNPC" parent="." unique_id=1685053792 instance=ExtResource("4_7pw1n")]
+position = Vector2(0.99999994, -83.99999)
+
+[node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_sqbqc")]
+position = Vector2(0, -192)
+
+[node name="EncounterTrigger" type="Area2D" parent="." unique_id=838634023]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EncounterTrigger" unique_id=1967113577]
+position = Vector2(0.25, 213.5)
+shape = SubResource("RectangleShape2D_qoyxk")
+
+[node name="CounterFocus" type="Marker2D" parent="." unique_id=1532565791]
+position = Vector2(134, -157)
+
+[connection signal="body_entered" from="EncounterTrigger" to="." method="_on_encounter_trigger_body_entered"]

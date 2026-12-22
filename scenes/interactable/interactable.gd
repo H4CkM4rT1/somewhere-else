@@ -1,7 +1,7 @@
 extends Area2D
 class_name Interactable
 
-@onready var label: Label = $Label
+@onready var label: CanvasItem = $Label
 
 func _ready() -> void:
 	label.hide()

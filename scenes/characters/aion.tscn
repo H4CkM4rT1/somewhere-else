@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dg2mtxmelwfu1"]
 
 [ext_resource type="Script" uid="uid://b4by61goqprl2" path="res://scenes/characters/aion.gd" id="1_24yq1"]
-[ext_resource type="Texture2D" uid="uid://dcjq2a5f2gluc" path="res://sprites/90090d2f8dcde0ce5224d33dc8dd95e6.jpg" id="1_cvo51"]
+[ext_resource type="Texture2D" uid="uid://de5bcqeeg1mwy" path="res://sprites/aion/aion_netral.png" id="2_opq7j"]
 [ext_resource type="Script" uid="uid://b7xm1uch3d2pd" path="res://scenes/characters/interaction_area.gd" id="3_opq7j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
-size = Vector2(32, 32)
+size = Vector2(32, 41)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0akp"]
 radius = 24.083189
@@ -23,9 +23,10 @@ script = ExtResource("1_24yq1")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034904971]
 position = Vector2(-2.861023e-06, -1.1920929e-06)
 scale = Vector2(0.091690525, 0.101265825)
-texture = ExtResource("1_cvo51")
+texture = ExtResource("2_opq7j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1135640932]
+position = Vector2(0, -4.5)
 shape = SubResource("RectangleShape2D_x15ge")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=192294949]

@@ -255,6 +255,11 @@ func update_character_portrait() -> void:
 			portrait.size = koho_size
 			portrait.position = koho_position.position
 		
+		"????":
+			portraits = aion_portraits
+			portrait.size = aion_size
+			portrait.position = aion_position.position
+		
 		"Aion":
 			portraits = aion_portraits
 			portrait.size = aion_size

@@ -5,25 +5,28 @@
 [ext_resource type="Texture2D" uid="uid://2uhyakfd838j" path="res://sprites/enviroments/origin_door.png" id="3_mxd7w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4b5tc"]
-size = Vector2(42, 73)
+size = Vector2(42, 38.5)
 
 [node name="Door" unique_id=1639063259 instance=ExtResource("1_nkkm8")]
+z_index = -1
 script = ExtResource("2_gg805")
 is_locked = true
 next_room = null
 
-[node name="Sprite2D" parent="." index="0" unique_id=1464317281]
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=315677406]
 texture_filter = 1
-position = Vector2(0, 5.684342e-14)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_mxd7w")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1773269201]
 position = Vector2(3, 48)
 
+[node name="Label" parent="." index="2" unique_id=453793238]
+position = Vector2(38, 10)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." index="3" unique_id=412938825]
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=2077380466]
-position = Vector2(3, 11.5)
+position = Vector2(3, -6)
 shape = SubResource("RectangleShape2D_4b5tc")

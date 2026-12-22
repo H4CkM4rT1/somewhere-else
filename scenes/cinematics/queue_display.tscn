@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://62ca2uejgcgg"]
+
+[ext_resource type="Script" uid="uid://dt3w6jbehsv6g" path="res://scenes/cinematics/queue_display.gd" id="1_uaoj6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x15ge"]
+bg_color = Color(0.28627452, 0.28627452, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0akp"]
+bg_color = Color(0.09803922, 0.05882353, 0.0627451, 1)
+
+[node name="QueueDisplay" type="Node2D" unique_id=374065652]
+script = ExtResource("1_uaoj6")
+
+[node name="Background" type="Panel" parent="." unique_id=1840404004]
+offset_right = 280.0
+offset_bottom = 140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x15ge")
+
+[node name="Title" type="Label" parent="Background" unique_id=1360557002]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 270.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+theme_override_font_sizes/font_size = 24
+text = "       CURRENT TURN"
+
+[node name="Screen" type="Panel" parent="Background" unique_id=1724101517]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 270.0
+offset_bottom = 130.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0akp")
+
+[node name="Number" type="Label" parent="Background/Screen" unique_id=1905464263]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.28235295, 0.28235295, 1)
+theme_override_font_sizes/font_size = 60
+
+[node name="Timer" type="Timer" parent="." unique_id=993937104]
+wait_time = 0.15
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

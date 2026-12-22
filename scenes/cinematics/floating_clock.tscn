@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dtwpamerq2s7s"]
+
+[ext_resource type="Script" uid="uid://epy8vpc4k8tm" path="res://scenes/cinematics/floating_clock.gd" id="1_uqkak"]
+[ext_resource type="Texture2D" uid="uid://dme7iu225oy42" path="res://sprites/enviroments/clock.png" id="2_o18hu"]
+
+[node name="FloatingClock" type="Node2D" unique_id=531792537]
+script = ExtResource("1_uqkak")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=84443566]
+texture = ExtResource("2_o18hu")

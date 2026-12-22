@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://clao1s24tg444"
+path="res://.godot/imported/waiting_room.dialogue-88455c4ddc014fa5d14d6c420923eaaf.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter 1/waiting_room.dialogue"
+dest_files=["res://.godot/imported/waiting_room.dialogue-88455c4ddc014fa5d14d6c420923eaaf.tres"]
+
+[params]
+
+defaults=true

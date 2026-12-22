@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cs5gggtx2kh0u"]
+
+[ext_resource type="Script" uid="uid://c36kru1dwobag" path="res://aion_npc.gd" id="1_3im5p"]
+[ext_resource type="Texture2D" uid="uid://de5bcqeeg1mwy" path="res://sprites/aion/aion_netral.png" id="2_wmfhd"]
+[ext_resource type="Script" uid="uid://n8a5e45h0ir" path="res://scenes/characters/shadow.gd" id="4_g54qy"]
+[ext_resource type="Texture2D" uid="uid://c4t4slapgmi44" path="res://sprites/enviroments/E.png" id="5_u2fta"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x15ge"]
+radius = 329.99997
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtqtc"]
+radius = 241.29857
+
+[sub_resource type="Animation" id="Animation_u2fta"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shadow:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.99999994, 0.99999994)]
+}
+
+[sub_resource type="Animation" id="Animation_g54qy"]
+resource_name = "idle_float"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667, 2.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -50), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shadow:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.99999994, 0.99999994), Vector2(0.7, 0.7), Vector2(0.99999994, 0.99999994)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u0l4b"]
+_data = {
+&"RESET": SubResource("Animation_u2fta"),
+&"idle_float": SubResource("Animation_g54qy")
+}
+
+[node name="AionNPC" type="Area2D" unique_id=1685053792]
+scale = Vector2(0.1, 0.1)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_3im5p")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=228856909]
+position = Vector2(0, 300)
+scale = Vector2(0.99999994, 0.99999994)
+color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+script = ExtResource("4_g54qy")
+radius_x = 150.0
+radius_y = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2591637]
+texture = ExtResource("2_wmfhd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=435735654]
+shape = SubResource("CircleShape2D_x15ge")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=369943155]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1359763111]
+shape = SubResource("CircleShape2D_rtqtc")
+
+[node name="Label" type="Sprite2D" parent="." unique_id=763024735]
+z_index = 5
+texture_filter = 1
+position = Vector2(290.00003, 230)
+scale = Vector2(7.432, 7)
+texture = ExtResource("5_u2fta")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=843039561]
+libraries/ = SubResource("AnimationLibrary_u0l4b")
+autoplay = &"idle_float"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2000320026]

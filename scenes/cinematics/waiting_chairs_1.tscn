@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dv5t3vxacdywr"]
+
+[ext_resource type="Texture2D" uid="uid://117b88nnakiq" path="res://sprites/enviroments/sillasjsjs.png" id="1_ylsy2"]
+[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="2_qpf61"]
+[ext_resource type="Script" uid="uid://wikwxe6blrgq" path="res://scenes/interactable/chair_interaction.gd" id="3_bw364"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(877.3685, 266.9142)
+
+[node name="WaitingChairs1" type="StaticBody2D" unique_id=1830347410]
+z_index = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1997543085]
+texture = ExtResource("1_ylsy2")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=776066964]
+position = Vector2(-33.784542, 72.49261)
+rotation = 0.48493993
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="ChairInteraction" parent="." unique_id=1639063259 groups=["waiting_chairs"] instance=ExtResource("2_qpf61")]
+unique_name_in_owner = true
+position = Vector2(-411, -194)
+scale = Vector2(4, 4)
+script = ExtResource("3_bw364")
+
+[editable path="ChairInteraction"]

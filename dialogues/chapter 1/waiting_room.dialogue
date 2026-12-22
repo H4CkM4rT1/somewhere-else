@@ -1,0 +1,119 @@
+~ aion_encounter
+????: Seventeen... Eighteen... Nineteen...
+????: If I subtract nineteen froom nineteen, then..
+????: Oh! zero again.
+????: hehe...
+=> END
+
+~ aion_intro
+???: Excuse me... [#expression=uncomfortable]
+????: Twenty... twenty one...
+???: Hello? [#expression=uncomfortable]
+????: ...
+????: A PERSON?! [#expression=excited] [#animation=bounce]
+???: HUH?! [#expression=surprised] [#animation=shake]
+????: Wait! Are you real? [#expression=confused]
+????: Or are you another one of these annoying hallucinations? [#expression=angry]
+???: I think I'm real.
+????: WONDERFUL!! [#expression=excited] [#animation=pop]
+????: It's been so long since I last saw someone! [#expression=happy]
+???: How long?
+????: A very, very long time!
+???: How long is that? [#expression=confused]
+????: Longer than a long time.
+???: Ohhhh... you're very smart. 
+????: Of curse! I'm the treasurer of the Student Council, after all. [#expression=happy] [#animation=pop]
+???: You're the what of the what? [#expression=confused]
+Aion: My name is Aion! I'm in charge of managing the Student Council's money. [#expression=happy] [#animation=bounce]
+???: I have no idea what that means, but it sounds important.
+Aion: It is! [#expression=excited] [#animation=pop]
+???: Hey, you seem pretty smart.
+???: Could you tell me what's written on this red thing on my arm?
+Aion: Your armband?
+???: Oh! So that's what it's called! [#expression=surprised] [#animation=pop]
+Aion: Public Relations...
+Aion: You're the Public Relations Delegate! [#expression=excited] [#animation=shake]
+???: Does that mean I'm important? [#expression=confused]
+Aion: Of course! You're a member of the Student Council. [#expression=happy]
+???: More important than you? [#expression=arrogant]
+Aion: No.
+???: Disgusting. [#expression=angry]
+Aion: I suppose I should call you Koho.
+???: Koho? [#expression=confused]
+Aion: Exactly!
+???: Koho... Koho... 
+Koho: Hmmm... I like the sound of that. [#expression=taiyaki] [#animation=shake]
+Koho: So, Aion, who's the most important person in this place?
+Aion: The president, naturally.
+Koho: Does she have power over everything?
+Aion: Pretty much. 
+Koho: Even over an annoying disembodied voice? [#expression=uncomfortable]
+Aion: What? [#expression=confused]
+Koho: Nothing.
+Koho: I've decided I want to be the president. [#expression=proud]
+Aion: Didn't you just find out what being president means? [#expression=confused] [#animation=shake]
+Koho: What's that got to do with anything? [#expression=proud]
+Aion: Well, as it happens, we currently don't have a president. [#animation=fade]
+Koho: Fantastic! Where do I sit? [#expression=arrogant]
+Aion: It's not that simple...
+Aion: To become president, you must obtain the Golden Taiyaki
+Koho: The Golden Taiyaki? [#expression=confused]
+Aion: Exactly! [#expression=excited] [#animation=bounce]
+Aion: An object of immeasurable universal value. [#expression=excited]
+Aion: The physical embodiment of supreme authority [#expression=excited]
+Aion: Whoever possesses it shall have absolute control over everything that exists within this universe. [#expression=excited]
+Koho: ...
+Koho: Absolutely everything? [#expression=taiyaki] [#animation=shake]
+Aion: Absolutely everything! [#expression=happy] [#animation=shake]
+Koho: I WANT IT! [#expression=taiyaki] [#animation=shake]
+Aion: You don't even know what it looks like.
+Koho: Irrelevant. [#expression=arrogant]
+Koho: Where is it?
+Aion: Somewhere beyond these rooms.
+Koho: Then show me the way. [#expression=proud]
+Aion: I'm afraid you'll have to wait your turn first. [#expression=excited] [#animation=bounce]
+Koho: Wait? [#expression=confused]
+Aion: Take a seat! That's what the chairs are for! [#expression=angry] [#animation=shake]
+
+=> END
+
+~ waiting_for_turn
+Aion: This is where all the idiots who aspire to become president wait.
+Koho: Idiots? [#expression=confused]
+Aion: ... [#animation=fade]
+Aion: Ah, yes. That's what we call extraordinarily intelligent people. [#animation=bounce]
+Koho: Oh! [#expression=surprised]
+Koho: Then you must be a massive idiot! [#expression=proud]
+Aion: ...
+Aion: Thank you. [#animation=fade]
+Koho: You're welcome. [#expression=proud]
+Koho: So, where are all the other idiots?
+Aion: They got tired of waiting.
+=> END
+
+~ aion_final
+Koho: ...
+Koho: ...
+Koho: So, when it will be my turn? [#expression=angry]
+Aion: NEVER! [#expression=angry] [#animation=shake]
+Koho: ... [#expression=angry]
+Aion: Just kidding! That thing's been broken for a very, very long time. [#animation=pop]
+Koho: Longer than a long time?
+Aion: You're a quick learner! [#expression=happy] [#animation=bounce]
+Koho: Thank you. [#expression=proud]
+Koho: Wait... What thing? [#expression=confused]
+do focus_counter()
+Aion: The ticket counter, of course!
+do return_camera()
+Koho: ... [#expression=angry]
+Koho: Aion! [#expression=angry] [#animation=shake]
+Koho: I'm not going to sit here waiting forever. [#expression=angry] [#animation=pop]
+Koho: There has to be another way to reach the Golden Taiyaki. [#expression=angry]
+Aion: Hmmmm...I might be able to show you another way.
+Koho: Then what are you waiting for? [#expression=angry]
+Aion: But I have one condition! [#expression=happy] [#animation=bounce]
+Koho: Wich is?
+Aion: YOU HAVE TO PLAY WITH ME! [#expression=excited] [#animation=pop]
+Koho: Play? [#expression=confused]
+Aion: Yes! It's been so long since I've had anyone to play with! [#expression=happy]
+=> END

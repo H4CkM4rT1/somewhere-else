@@ -93,7 +93,6 @@ position = Vector2(0, 64)
 
 [node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_hqraq")]
 position = Vector2(0, -128)
-is_locked = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2009956114]
 zoom = Vector2(2, 2)
