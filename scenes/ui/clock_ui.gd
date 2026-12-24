@@ -4,6 +4,7 @@ class_name ClockUI
 var active_clock: Clock = null
 @onready var hour_label: Label = $Control/Panel/HourLabel
 @export var player: CharacterBody2D
+@onready var clock_hand: TextureRect = $Control/Panel/ClockFace/ClockHand
 
 func _ready() -> void:
 	hide()
@@ -22,13 +23,12 @@ func close_clock() -> void:
 func update_display() -> void:
 	if is_instance_valid(active_clock):
 		hour_label.text = str(active_clock.current_hour) + ":00"
+		clock_hand.rotation_degrees = active_clock.current_hour * 30
 
 
 func _on_previous_button_pressed() -> void:
 	if not is_instance_valid(active_clock):
 		return
-	
-	active_clock.current_hour -= 1
 	
 	active_clock.change_hour(-1)
 	

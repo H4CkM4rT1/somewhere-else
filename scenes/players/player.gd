@@ -4,7 +4,8 @@ enum State {
 	NORMAL,
 	PUZZLE,
 	CAUGHT,
-	DIALOGUE
+	DIALOGUE,
+	HIDING
 }
 
 var current_state: State = State.NORMAL
@@ -14,6 +15,13 @@ var nearby_interactables: Array[Interactable] = []
 var current_interactable: Interactable = null
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 var facing_direction = "down"
+var current_wardrobe: Wardrobe = null
+@export var amibition_light: PointLight2D
+var original_light_energy: float = 1.0
+
+func _ready() -> void:
+	if is_instance_valid(amibition_light):
+		original_light_energy = amibition_light.energy
 
 
 func _physics_process(_delta: float) -> void:
@@ -40,6 +48,9 @@ func _physics_process(_delta: float) -> void:
 			velocity = Vector2.ZERO
 			
 			update_animation(Vector2.ZERO)
+		
+		State.HIDING:
+			velocity = Vector2.ZERO
 
 
 func _on_interaction_area_area_entered(area: Area2D) -> void:
@@ -74,10 +85,10 @@ func update_interactable() -> void:
 			current_interactable.show_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if current_state == State.DIALOGUE:
-		return
-	
-	if current_state == State.CAUGHT:
+	if current_state == State.HIDING:
+		if event.is_action_pressed("interact"):
+			exit_hiding()
+			get_viewport().set_input_as_handled()
 		return
 	
 	if current_state != State.NORMAL:
@@ -86,6 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if is_instance_valid(current_interactable):
 			current_interactable.interact()
+			get_viewport().set_input_as_handled()
 
 func enter_puzzle() -> void:
 	if current_state == State.CAUGHT:
@@ -131,3 +143,38 @@ func enter_dialogue() -> void:
 
 func exit_dialogue() -> void:
 	current_state = State.NORMAL
+
+func enter_hiding(wardrobe: Wardrobe) -> void:
+	
+	if current_state != State.NORMAL:
+		return
+	
+	current_wardrobe = wardrobe
+	current_state = State.HIDING
+	velocity = Vector2.ZERO
+	
+	update_animation(Vector2.ZERO)
+	animated_sprite.hide()
+	
+	if is_instance_valid(amibition_light):
+		amibition_light.energy = original_light_energy * 0.15
+	
+	current_wardrobe.show_prompt()
+
+func exit_hiding() -> void:
+	if current_state != State.HIDING:
+		return
+	
+	current_state = State.NORMAL
+	animated_sprite.show()
+	
+	if is_instance_valid(amibition_light):
+		amibition_light.energy = original_light_energy
+	
+	current_wardrobe = null
+	
+	update_animation(Vector2.ZERO)
+	update_interactable()
+
+func is_hiding() -> bool:
+	return current_state == State.HIDING

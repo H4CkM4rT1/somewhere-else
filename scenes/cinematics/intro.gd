@@ -17,9 +17,7 @@ func _ready() -> void:
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	print("animacion terminanda: ", anim_name)
 	if anim_name == "butterfly_flight":
-		print("cambiando la escena...")
 		get_tree().change_scene_to_file(
 			"res://scenes/rooms/origin_room.tscn"
 		)

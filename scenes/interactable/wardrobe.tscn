@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bn0kixwe80fvo"]
+
+[ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="1_o0r8e"]
+[ext_resource type="Script" uid="uid://3uquhiqnyyp8" path="res://scenes/interactable/wardrobe.gd" id="2_hlguy"]
+[ext_resource type="Texture2D" uid="uid://7efb8wv8ayos" path="res://sprites/enviroments/armario.png" id="3_rykap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hy5qa"]
+size = Vector2(684, 1031)
+
+[node name="Wardrobe" unique_id=1639063259 instance=ExtResource("1_o0r8e")]
+script = ExtResource("2_hlguy")
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1773269201]
+position = Vector2(-3.9999962, 394.99997)
+scale = Vector2(20, 20)
+
+[node name="Label" parent="." index="1" unique_id=453793238]
+position = Vector2(387, 266)
+scale = Vector2(4, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2" unique_id=2090611881]
+texture = ExtResource("3_rykap")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="3" unique_id=2034480194]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=1055824611]
+position = Vector2(7, -21)
+shape = SubResource("RectangleShape2D_hy5qa")

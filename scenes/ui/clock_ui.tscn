@@ -1,7 +1,51 @@
 [gd_scene format=3 uid="uid://qw4it4qlm7uf"]
 
 [ext_resource type="Script" uid="uid://cr4xop4r5mwaq" path="res://scenes/ui/clock_ui.gd" id="1_eoyw0"]
-[ext_resource type="Texture2D" uid="uid://dcjq2a5f2gluc" path="res://sprites/90090d2f8dcde0ce5224d33dc8dd95e6.jpg" id="2_svlan"]
+[ext_resource type="Texture2D" uid="uid://ibmqq04npfdi" path="res://sprites/enviroments/megaclock.png" id="2_svlan"]
+[ext_resource type="Texture2D" uid="uid://c8kcuu6dqkl0q" path="res://sprites/enviroments/manija.png" id="3_lxw7p"]
+[ext_resource type="FontFile" uid="uid://bo77yd5imesou" path="res://resources/texture/fonts/IMFellEnglish-Regular.ttf" id="4_lxw7p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hy5qa"]
+bg_color = Color(0.5882353, 0.45490196, 0.28627452, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4fsd"]
+bg_color = Color(0.28627452, 0.19607843, 0.14509805, 1)
+border_color = Color(0.5882353, 0.45490196, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw337"]
+bg_color = Color(0.14509805, 0.09803922, 0.0627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6icah"]
+bg_color = Color(0.4392157, 0.32156864, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcwj0"]
+bg_color = Color(0.28627452, 0.19607843, 0.14509805, 1)
+border_color = Color(0.5882353, 0.45490196, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uenp"]
+bg_color = Color(0.14509805, 0.09803922, 0.0627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wupel"]
+bg_color = Color(0.4392157, 0.32156864, 0.21568628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rir5r"]
+bg_color = Color(0.28627452, 0.19607843, 0.14509805, 1)
+border_color = Color(0.5882353, 0.45490196, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7srp"]
+bg_color = Color(0.14509805, 0.09803922, 0.0627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0qxj"]
+bg_color = Color(0.4392157, 0.32156864, 0.21568628, 1)
 
 [node name="ClockUI" type="CanvasLayer" unique_id=2013359919]
 script = ExtResource("1_eoyw0")
@@ -19,55 +63,93 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Background" type="ColorRect" parent="Control" unique_id=1914682122]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0, 0, 0, 0.1764706)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 84.0
+offset_top = 165.0
+offset_right = 84.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1138730093]
 custom_minimum_size = Vector2(300, 360)
 custom_maximum_size = Vector2(300, 360)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -354.0
+offset_right = 225.0
+offset_bottom = 6.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hy5qa")
 
 [node name="ClockFace" type="TextureRect" parent="Control/Panel" unique_id=1192648363]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(100, 100)
+texture_filter = 1
+custom_minimum_size = Vector2(240, 240)
+custom_maximum_size = Vector2(240, 240)
 layout_mode = 0
-offset_left = 95.0
-offset_top = 81.0
-offset_right = 195.0
-offset_bottom = 181.0
+offset_left = 35.0
+offset_top = 20.0
+offset_right = 275.0
+offset_bottom = 260.0
+mouse_filter = 2
 texture = ExtResource("2_svlan")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClockHand" type="TextureRect" parent="Control/Panel/ClockFace" unique_id=442140267]
+layout_mode = 0
+offset_left = 51.99997
+offset_top = 28.000002
+offset_right = 179.99997
+offset_bottom = 156.0
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(62.644836, 89.0123)
+texture = ExtResource("3_lxw7p")
 
 [node name="HourLabel" type="Label" parent="Control/Panel" unique_id=1499879547]
 layout_mode = 0
-offset_left = 116.0
-offset_top = 47.0
-offset_right = 158.0
-offset_bottom = 70.0
+offset_left = 123.0
+offset_top = 280.0
+offset_right = 181.0
+offset_bottom = 317.0
+theme_override_colors/font_color = Color(0.8745098, 0.79607844, 0.6431373, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_lxw7p")
+theme_override_font_sizes/font_size = 28
 text = "12:00"
 
 [node name="PreviousButton" type="Button" parent="Control/Panel" unique_id=1513496736]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 241.0
-offset_right = 116.0
-offset_bottom = 272.0
+offset_left = 81.0
+offset_top = 285.0
+offset_right = 95.0
+offset_bottom = 316.0
+theme_override_fonts/font = ExtResource("4_lxw7p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_b4fsd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tw337")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6icah")
 text = "-"
 
 [node name="NextButton" type="Button" parent="Control/Panel" unique_id=1302084113]
 layout_mode = 0
-offset_left = 197.0
-offset_top = 243.0
-offset_right = 215.0
-offset_bottom = 274.0
+offset_left = 210.0
+offset_top = 286.0
+offset_right = 228.0
+offset_bottom = 317.0
+theme_override_fonts/font = ExtResource("4_lxw7p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tcwj0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3uenp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wupel")
 text = "+"
 
 [node name="CloseButton" type="Button" parent="Control/Panel" unique_id=1081423558]
@@ -76,6 +158,10 @@ offset_left = 276.0
 offset_top = 4.0
 offset_right = 294.0
 offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("4_lxw7p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rir5r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v7srp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g0qxj")
 text = "X"
 
 [connection signal="pressed" from="Control/Panel/PreviousButton" to="." method="_on_previous_button_pressed"]

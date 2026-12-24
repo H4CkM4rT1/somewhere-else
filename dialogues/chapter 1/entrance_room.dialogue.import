@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cqtvucfxmyypx"
+path="res://.godot/imported/entrance_room.dialogue-18010fab27c9eece164875149583974b.tres"
+
+[deps]
+
+source_file="res://dialogues/chapter 1/entrance_room.dialogue"
+dest_files=["res://.godot/imported/entrance_room.dialogue-18010fab27c9eece164875149583974b.tres"]
+
+[params]
+
+defaults=true

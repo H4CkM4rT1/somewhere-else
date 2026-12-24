@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_77ryx"]
 [ext_resource type="Script" uid="uid://c5lsahsjryefl" path="res://scenes/rooms/waiting_room.gd" id="1_dyyst"]
 [ext_resource type="Resource" uid="uid://clao1s24tg444" path="res://dialogues/chapter 1/waiting_room.dialogue" id="2_kj35b"]
-[ext_resource type="Texture2D" uid="uid://brhcu3m7drlmi" path="res://sprites/enviroments/waiting_floor.png" id="2_sqbqc"]
+[ext_resource type="Texture2D" uid="uid://brhcu3m7drlmi" path="res://resources/texture/floor/waiting_floor.png" id="2_sqbqc"]
 [ext_resource type="PackedScene" uid="uid://dtwpamerq2s7s" path="res://scenes/cinematics/floating_clock.tscn" id="3_46kqc"]
 [ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_hj7gb"]
 [ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_sqbqc"]

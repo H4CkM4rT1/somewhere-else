@@ -2,7 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="1_5funh"]
 [ext_resource type="Script" uid="uid://dju2bj1pw0n2" path="res://scenes/puzzle/clock.gd" id="2_pmt2h"]
+[ext_resource type="Texture2D" uid="uid://b617bfj3h76od" path="res://sprites/enviroments/clock3 (1).png" id="3_kxav3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(327, 963)
 
 [node name="Clock" unique_id=1639063259 instance=ExtResource("1_5funh")]
 script = ExtResource("2_pmt2h")
 current_hour = 12
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1773269201]
+position = Vector2(16, 19.000008)
+scale = Vector2(30, 30)
+
+[node name="Label" parent="." index="1" unique_id=453793238]
+position = Vector2(172, 92)
+scale = Vector2(4, 4)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2" unique_id=101952020]
+texture_filter = 1
+texture = ExtResource("3_kxav3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="3" unique_id=596851859]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=508718922]
+position = Vector2(-10.5, 6.5)
+shape = SubResource("RectangleShape2D_x15ge")

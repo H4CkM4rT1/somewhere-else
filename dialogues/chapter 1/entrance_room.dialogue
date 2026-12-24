@@ -1,0 +1,27 @@
+~ introduction
+Aion: Welcome to my humble abode! [#expression=happy] [#animation=bounce]
+Koho: Is this where we're going to play? [#expression=surprised]
+Aion: That's right! [#expression=excited] [#animation=pop]
+Aion: Unfortunately, all the clocks in my rooms are set to the wrong times. [#animation=fade]
+Aion: Your objective is to set each clock to the correct time for the activity I perform in its room. [#expression=excited]
+Koho: That doesn't sound too complicated. [#expression=arrogant]
+Aion: But there's one little catch! [#expression=excited] [#animation=pop]
+Koho: Wich is? [#expression=uncomfortable]
+Aion: You'll have to avoid being found by me while you do it. [#expression=excited] [#animation=bounce]
+Aion: Like hide and seek! [#expression=happy]
+Koho: And what happens if you find me? [#expression=uncomfortable]
+Aion: You lose, obviously! [#animation=shake]
+Koho: Alright. Fix the clocks, avoid you, and find my way to the Golden Taiyaki.
+Koho: Got it. [#expression=arrogant] [#animation=pop]
+Aion: I'll give you a ten second head start!
+Koho: Wait, I haven't even... [#expression=uncomfortable]
+Aion: Ten...
+Koho: Huh? [#expression=confused] [#animation=shake]
+Aion: Nine...
+Koho: WAIT, HAVE WE STARTED ALREADY! [#expression=angry] [#animation=shake]
+=> END
+
+~ already_explained
+Aion: What are you waiting for? [#expression=confused]
+Aion: The door is open![#expression=angry] [#animation=shake]
+=> END

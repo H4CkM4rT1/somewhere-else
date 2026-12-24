@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7leifbscxf1g"]
 
-[ext_resource type="Texture2D" uid="uid://bvib72tjsysel" path="res://sprites/enviroments/origin_floor.png" id="1_8d60q"]
+[ext_resource type="Texture2D" uid="uid://bvib72tjsysel" path="res://resources/texture/floor/origin_floor.png" id="1_8d60q"]
 [ext_resource type="Script" uid="uid://cs5m71s400a87" path="res://scenes/rooms/origin_room.gd" id="1_y1ohc"]
 [ext_resource type="Resource" uid="uid://cwrujvtpresw7" path="res://dialogues/chapter 1/awakening.dialogue" id="2_0a0jg"]
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="2_xtvue"]

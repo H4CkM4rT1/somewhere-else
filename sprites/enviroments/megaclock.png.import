@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brhcu3m7drlmi"
-path="res://.godot/imported/waiting_floor.png-b9e2605b913f7feabb4e065c5abad2de.ctex"
+uid="uid://ibmqq04npfdi"
+path="res://.godot/imported/megaclock.png-2d703016251fed6ecdfc3f8d3f0ae4c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enviroments/waiting_floor.png"
-dest_files=["res://.godot/imported/waiting_floor.png-b9e2605b913f7feabb4e065c5abad2de.ctex"]
+source_file="res://sprites/enviroments/megaclock.png"
+dest_files=["res://.godot/imported/megaclock.png-2d703016251fed6ecdfc3f8d3f0ae4c8.ctex"]
 
 [params]
 

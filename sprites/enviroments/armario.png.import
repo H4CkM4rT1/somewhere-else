@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcjq2a5f2gluc"
-path="res://.godot/imported/90090d2f8dcde0ce5224d33dc8dd95e6.jpg-be678e874763e4e15736dc8905304bcb.ctex"
+uid="uid://7efb8wv8ayos"
+path="res://.godot/imported/armario.png-425e9ca1084fe272f5fe93bc548066e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/90090d2f8dcde0ce5224d33dc8dd95e6.jpg"
-dest_files=["res://.godot/imported/90090d2f8dcde0ce5224d33dc8dd95e6.jpg-be678e874763e4e15736dc8905304bcb.ctex"]
+source_file="res://sprites/enviroments/armario.png"
+dest_files=["res://.godot/imported/armario.png-425e9ca1084fe272f5fe93bc548066e2.ctex"]
 
 [params]
 

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://csosj8k7cbf5k"]
 
 [ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_g714b"]
-[ext_resource type="Texture2D" uid="uid://bvib72tjsysel" path="res://sprites/enviroments/origin_floor.png" id="1_hwx4o"]
+[ext_resource type="Texture2D" uid="uid://bvib72tjsysel" path="res://resources/texture/floor/origin_floor.png" id="1_hwx4o"]
 [ext_resource type="Script" uid="uid://do4k1iorbu1fr" path="res://scenes/rooms/dark_corridor.gd" id="1_lh5sa"]
 [ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="2_hwx4o"]
 [ext_resource type="Resource" uid="uid://dcwa7pis82faq" path="res://dialogues/chapter 1/dark_corridor.dialogue" id="2_qbuvu"]
 [ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_lq5lu"]
+[ext_resource type="PackedScene" uid="uid://ctjm3tscau0f3" path="res://scenes/rooms/entrance_room.tscn" id="5_lq5lu"]
 [ext_resource type="PackedScene" uid="uid://daogbx1db8ihl" path="res://scenes/characters/aion_guide.tscn" id="5_p48ww"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
@@ -51,6 +52,7 @@ custom_balloon = ExtResource("3_lq5lu")
 
 [node name="Door" parent="." unique_id=1639063259 instance=ExtResource("2_hwx4o")]
 position = Vector2(-21, -1209)
+next_room = ExtResource("5_lq5lu")
 
 [node name="Floor" type="Node2D" parent="." unique_id=1848960800]
 z_index = -3

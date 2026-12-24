@@ -1,0 +1,93 @@
+[gd_scene format=4 uid="uid://ctjm3tscau0f3"]
+
+[ext_resource type="Texture2D" uid="uid://cilc60omst5pu" path="res://resources/texture/floor/corridor_floor.png" id="1_6g6as"]
+[ext_resource type="PackedScene" uid="uid://bagmxanxx1v8o" path="res://scenes/players/player.tscn" id="1_25hi8"]
+[ext_resource type="Script" uid="uid://cpiwt3kdwvjxc" path="res://scenes/rooms/entrance_room.gd" id="1_x2wqa"]
+[ext_resource type="Texture2D" uid="uid://d26eclry5qprh" path="res://resources/texture/walls/wall_1-Sheet.png" id="2_6a67w"]
+[ext_resource type="Resource" uid="uid://cqtvucfxmyypx" path="res://dialogues/chapter 1/entrance_room.dialogue" id="2_csfe6"]
+[ext_resource type="PackedScene" uid="uid://cs5gggtx2kh0u" path="res://scenes/characters/aion_npc.tscn" id="2_x2615"]
+[ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_6g6as"]
+[ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_csfe6"]
+[ext_resource type="PackedScene" uid="uid://bpyo1ej4m16ug" path="res://scenes/rooms/game_of_time.tscn" id="4_6a67w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x2wqa"]
+texture = ExtResource("1_6g6as")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_x2wqa"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_x2wqa")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_csfe6"]
+texture = ExtResource("2_6a67w")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_csfe6"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/1 = SubResource("TileSetAtlasSource_csfe6")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(127, 37)
+
+[node name="EntranceRoom" type="Node2D" unique_id=693570730]
+script = ExtResource("1_x2wqa")
+dialogue_resource = ExtResource("2_csfe6")
+custom_ballon = ExtResource("3_csfe6")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1399930499]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD9////AAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAABAP7/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAAAAP//AAAAAAAAAAD/////AAAAAAAAAAD+////AAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_x2wqa")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=455796269]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAD8//3/AQABAAEAAFD8//7/AQABAAEAAFD8////AQABAAEAAFD8/wAAAQABAAEAAFADAAAAAQABAAEAAGADAP//AQABAAEAAGADAP7/AQABAAEAAGADAP3/AQABAAEAAGD8/wEAAQAAAAIAAAD9/wEAAQAAAAIAAAD+/wEAAQABAAEAAFADAAEAAQAAAAIAAAACAAEAAQAAAAIAAAABAAEAAQABAAEAAGD8//z/AQAAAAIAAAD9//z/AQAAAAIAAAD+//z/AQAAAAIAAAD///z/AQAAAAIAAAAAAPz/AQAAAAIAAAABAPz/AQAAAAIAAAACAPz/AQAAAAIAAAADAPz/AQAAAAIAAAD+/wIAAQABAAEAAFD+/wMAAQABAAEAAFABAAIAAQABAAEAAGABAAMAAQABAAEAAGABAAQAAQABAAEAAGD+/wQAAQABAAEAAFA=")
+tile_set = SubResource("TileSet_csfe6")
+
+[node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_25hi8")]
+z_index = 3
+position = Vector2(0, -1)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=654015708]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+
+[node name="AionNPC" parent="." unique_id=1685053792 instance=ExtResource("2_x2615")]
+position = Vector2(-151.99998, -97.99999)
+
+[node name="Door" parent="." unique_id=1639063259 instance=ExtResource("3_6g6as")]
+z_index = 1
+position = Vector2(-8, -162)
+next_room = ExtResource("4_6a67w")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=369594956]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=994487652]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1703753760]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1080154907]
+position = Vector2(-0.5, 85.5)
+shape = SubResource("RectangleShape2D_x15ge")

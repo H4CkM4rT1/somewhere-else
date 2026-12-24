@@ -26,6 +26,14 @@ class_name SomewhereElseBalloon extends CanvasLayer
 @export var koho_style: StyleBoxTexture
 var portrait_tween: Tween
 
+@export_group("Character Fonts")
+@export var koho_font: Font
+@export var aion_font: Font
+@export var narrator_font: Font
+@export var koho_font_size: int = 24
+@export var aion_font_size: int = 26
+@export var narrator_font_size: int = 32
+
 @export_group("Character Portraits")
 @export var koho_portraits: Dictionary[String, Texture2D] = {}
 @export var aion_portraits: Dictionary[String, Texture2D] = {}
@@ -150,9 +158,7 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
-	update_character_style(dialogue_line.character)
-	update_character_portrait()
-
+	
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
 
@@ -205,35 +211,46 @@ func apply_dialogue_line() -> void:
 #mine
 func update_character_style(character: String) -> void:
 	var text_color: Color = Color.WHITE
+	var selected_font: Font = narrator_font
+	var selected_size: int = narrator_font_size
 	
 	match character:
-		"Aion":
+		"Aion", "????":
 			dialogue_panel.add_theme_stylebox_override(
 				"panel", aion_style
 			)
 			text_color = Color("#12343D")
+			selected_font = aion_font
+			selected_size = aion_font_size
 		
-		"Koho":
+		"Koho", "???":
 			dialogue_panel.add_theme_stylebox_override(
 				"panel", koho_style
 			)
 			text_color = Color("#111111")
+			selected_font = koho_font
+			selected_size = koho_font_size
 		
-		"???":
-			dialogue_panel.add_theme_stylebox_override(
-				"panel", koho_style
-			)
-			text_color = Color("#111111")
 		_:
 			dialogue_panel.remove_theme_stylebox_override("panel")
 		
-	character_label.add_theme_color_override(
-		"default_color", text_color
-	)
-	dialogue_label.add_theme_color_override(
-		"default_color", text_color
-	)
+	#text color
+	character_label.add_theme_color_override("default_color", text_color)
+	dialogue_label.add_theme_color_override("default_color", text_color)
 	progress.color = text_color
+	
+	#characters font
+	if selected_font != null:
+		dialogue_label.add_theme_font_override("normal_font", selected_font)
+		character_label.add_theme_font_override("normal_font", selected_font)
+	else:
+		dialogue_label.remove_theme_font_override("normal_font")
+		character_label.remove_theme_font_override("normal_font")
+	
+	#font sizes
+	dialogue_label.add_theme_font_size_override("normal_font_size", selected_size)
+	character_label.add_theme_font_size_override("normal_font_size", selected_size - 4)
+	
 
 func update_character_portrait() -> void:
 	var character: String = dialogue_line.character

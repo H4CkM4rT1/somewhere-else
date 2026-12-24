@@ -29,6 +29,9 @@ var last_know_position: Vector2
 var investigation_timer: float = 0.0
 @onready var catch_area: Area2D = $CatchArea
 @export var room_transition: RoomTransition
+@onready var aura_light: PointLight2D = $AuraLight
+
+signal countdown_changed(seconds: int)
 
 func start_game() -> void:
 	if current_state != State.IDLE:
@@ -37,8 +40,9 @@ func start_game() -> void:
 	current_state = State.COUNTDOWN
 	remaining_time = countdown_time
 	
-	countdown_label.text = str(remaining_time)
-	countdown_label.show()
+	countdown_label.hide()
+	countdown_changed.emit(remaining_time)
+	
 	countdown_timer.start()
 
 func finish_game() -> void:
@@ -49,12 +53,12 @@ func finish_game() -> void:
 
 func _on_countdown_timer_timeout() -> void:
 	remaining_time -= 1
-	countdown_label.text = str(remaining_time)
 	
-	if remaining_time <= 0:
+	countdown_changed.emit(remaining_time)
+	
+	if remaining_time < 0:
 		countdown_timer.stop()
 		countdown_label.hide()
-		
 		current_state = State.SEARCH
 		set_patrol_target()
 
@@ -145,6 +149,8 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 		State.FINISHED:
 			velocity = Vector2.ZERO
+	
+	update_light()
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
@@ -159,6 +165,9 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 func can_see_player() -> bool:
 	if not is_instance_valid(detected_player):
+		return false
+	
+	if detected_player.is_hiding():
 		return false
 	
 	vision_ray.target_position = vision_ray.to_local(detected_player.global_position)
@@ -203,19 +212,48 @@ func _on_catch_area_body_entered(body: Node2D) -> void:
 		return
 	
 	if body.is_in_group("player"):
+		if body.is_hiding():
+			return
+		
 		catch_player()
 
 func catch_player() -> void:
-	if current_state == State.CAUGHT:
+	if current_state != State.CHASE:
+		return
+	
+	if not is_instance_valid(detected_player):
+		return
+	
+	if detected_player.is_hiding():
 		return
 	
 	current_state = State.CAUGHT
 	velocity = Vector2.ZERO
 	
-	if is_instance_valid(detected_player):
-		detected_player.get_caught()
+	detected_player.get_caught()
 	
-	countdown_label.text = "Found you"
+	countdown_label.text = "Found You"
 	countdown_label.show()
 	
 	room_transition.restart_room()
+
+func update_light() -> void:
+	match current_state:
+		State.IDLE, State.COUNTDOWN:
+			aura_light.color = Color("D63232")
+			aura_light.energy = 0.4
+		
+		State.SEARCH:
+			aura_light.color = Color("D63232")
+			aura_light.energy = 0.8
+		
+		State.CHASE:
+			aura_light.color = Color("FF2020")
+			aura_light.energy = 1.0
+		
+		State.INVESTIGATE:
+			aura_light.color = Color("E69B32")
+			aura_light.energy = 2.0
+		
+		State.FINISHED:
+			aura_light.energy = 0.0

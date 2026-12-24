@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvib72tjsysel"
-path="res://.godot/imported/origin_floor.png-a56ae2ff83dcfecc09781799d0b8163c.ctex"
+uid="uid://cdpnqdfwxyfrg"
+path="res://.godot/imported/mesa de te.png-b6f73fa1f0b20bfb9cd8d229dd8869e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enviroments/origin_floor.png"
-dest_files=["res://.godot/imported/origin_floor.png-a56ae2ff83dcfecc09781799d0b8163c.ctex"]
+source_file="res://sprites/enviroments/mesa de te.png"
+dest_files=["res://.godot/imported/mesa de te.png-b6f73fa1f0b20bfb9cd8d229dd8869e6.ctex"]
 
 [params]
 
