@@ -1,0 +1,65 @@
+SOMEWHERE ELSE
+THIRD-PARTY ASSETS AND LICENSE
+
+Asset: locking a door 02
+Author: Dymewiz
+Source URL: https://freesound.org/people/Dymewiz/sounds/131029/
+License: Attribution 4.0
+
+Asset: Mab clock tick 1
+Author: mab
+Source URL: https://freesound.org/people/mab/sounds/57211/
+License: Attribution 3.0
+
+Asset: Revive Spell (Mystic Light)
+Author: Dylan Kelk/SilverIllusionist (Freesound)
+Source URL: https://freesound.org/people/SilverIllusionist/sounds/887349/
+License: Attribution 4.0
+
+Asset: Space Jazz
+Author: Kevin MacLeod
+Source URL: incompetech.com
+License: Attribution 4.0
+
+Asset: Boss Music
+Author: LePaulinatOr
+Source URL: https://opengameart.org/content/boss-music-2
+Licenses: OGA-BY 4.0 and CC-BY 4.0
+
+Font: IM Fell English
+Author: Igino Marini
+Source URL: https://fonts.google.com/specimen/IM+Fell+English?preview.script=Latn
+License: SIL OPEN FONT LICENSE Version 1.1
+
+Font: Annie Use Your Telescope
+Author: Kimberly Geswein
+Source URL: https://fonts.google.com/specimen/Annie+Use+Your+Telescope?preview.script=Latn
+License: SIL OPEN FONT LICENSE Version 1.1
+
+Font: Cinzel Decorative
+Author: Natanael Gama
+Source URL: https://fonts.google.com/specimen/Cinzel+Decorative?preview.script=Latn
+License: SIL OPEN FONT LICENSE Version 1.1
+
+Font: Cormorant Garamond
+Author: Christian Thalmann
+Source URL: https://fonts.google.com/specimen/Cormorant+Garamond
+License: SIL OPEN FONT LICENSE Version 1.1
+
+Font: Inconsolata
+Author: Raph Levien
+Source URL: https://fonts.google.com/specimen/Inconsolata?preview.script=Latn
+License: SIL OPEN FONT LICENSE Version 1.1
+
+Godot Engine
+https://godotengine.org/
+License: MIT
+
+DialogueManager
+Author: Nathan Hoad
+https://github.com/nathanhoad/godot_dialogue_manager
+License: MIT
+
+======================================================
+
+All third-party assets remain subject to their respective licenses
