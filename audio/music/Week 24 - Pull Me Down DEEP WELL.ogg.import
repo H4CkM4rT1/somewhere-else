@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dh4gp7uqhnu7i"
+path="res://.godot/imported/Week 24 - Pull Me Down DEEP WELL.ogg-1b2deada9f9ee711bd9f6119d64c000d.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/Week 24 - Pull Me Down DEEP WELL.ogg"
+dest_files=["res://.godot/imported/Week 24 - Pull Me Down DEEP WELL.ogg-1b2deada9f9ee711bd9f6119d64c000d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

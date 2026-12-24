@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c87nkcqwkh3md"
+path="res://.godot/imported/Week 19 - Dark Portents SHROUDED FUTURE.ogg-76841f1bdddf32cacc29a2a00eac13cd.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/Week 19 - Dark Portents SHROUDED FUTURE.ogg"
+dest_files=["res://.godot/imported/Week 19 - Dark Portents SHROUDED FUTURE.ogg-76841f1bdddf32cacc29a2a00eac13cd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cs5gggtx2kh0u"]
 
-[ext_resource type="Script" uid="uid://c36kru1dwobag" path="res://aion_npc.gd" id="1_3im5p"]
+[ext_resource type="Script" uid="uid://c36kru1dwobag" path="res://scenes/characters/aion_npc.gd" id="1_3im5p"]
 [ext_resource type="Texture2D" uid="uid://de5bcqeeg1mwy" path="res://sprites/aion/aion_netral.png" id="2_wmfhd"]
 [ext_resource type="Script" uid="uid://n8a5e45h0ir" path="res://scenes/characters/shadow.gd" id="4_g54qy"]
 [ext_resource type="Texture2D" uid="uid://c4t4slapgmi44" path="res://sprites/enviroments/E.png" id="5_u2fta"]
