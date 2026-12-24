@@ -8,11 +8,11 @@ You play as Koho, a mysterious character who appears in an strange universe and 
 During her journey, she meets strange characters, explores unusual rooms, and faces challenges in her search for the golden taiyaki
 
 ## Screenshots
-![photo1] (screenshots/photo1.png)
+![photo1](screenshots/photo1.png)
 
-![photo2] (screenshots/photo2.png)
+![photo2](screenshots/photo2.png)
 
-![photo3] (screenshots/photo3.png)
+![photo3](screenshots/photo3.png)
 
 ### Controls
 WASD - Move 
