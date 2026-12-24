@@ -34,6 +34,11 @@ var portrait_tween: Tween
 @export var aion_font_size: int = 26
 @export var narrator_font_size: int = 32
 
+@export_group("Character voice")
+@export var koho_voice: AudioStream
+@export var aion_voice: AudioStream
+@export var narrator_voice: AudioStream
+
 @export_group("Character Portraits")
 @export var koho_portraits: Dictionary[String, Texture2D] = {}
 @export var aion_portraits: Dictionary[String, Texture2D] = {}
@@ -99,6 +104,9 @@ var mutation_cooldown: Timer = Timer.new()
 
 func _ready() -> void:
 	balloon.hide()
+	
+	dialogue_label.spoke.connect(_on_dialogue_label_spoke)
+	
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one
@@ -173,6 +181,7 @@ func apply_dialogue_line() -> void:
 	
 	update_character_style(dialogue_line.character)
 	update_character_portrait()
+	update_character_voice(dialogue_line.character)
 	
 	if dialogue_line.has_tag("animation"):
 		animate_portrait(
@@ -192,6 +201,7 @@ func apply_dialogue_line() -> void:
 	# Wait for next line
 	if dialogue_line.has_tag("voice"):
 		audio_stream_player.stream = load(dialogue_line.get_tag_value("voice"))
+		audio_stream_player.pitch_scale = 1.0
 		audio_stream_player.play()
 		await audio_stream_player.finished
 		next(dialogue_line.next_id)
@@ -251,6 +261,20 @@ func update_character_style(character: String) -> void:
 	dialogue_label.add_theme_font_size_override("normal_font_size", selected_size)
 	character_label.add_theme_font_size_override("normal_font_size", selected_size - 4)
 	
+
+func update_character_voice(character: String) -> void:
+	audio_stream_player.stop()
+	audio_stream_player.pitch_scale = 1.0
+	
+	match character:
+		"Koho", "???":
+			audio_stream_player.stream = koho_voice
+		
+		"Aion", "????":
+			audio_stream_player.stream = aion_voice
+		
+		_:
+			audio_stream_player.stream = narrator_voice
 
 func update_character_portrait() -> void:
 	var character: String = dialogue_line.character
@@ -420,4 +444,33 @@ func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 	next(response.next_id)
 
 
+func _on_dialogue_label_spoke(
+	letter: String,
+	_letter_index: int,
+	_speed: float,
+) -> void:
+	
+	if dialogue_line.has_tag("voice"):
+		return
+	
+	if audio_stream_player.stream == null:
+		return
+	
+	if letter.strip_edges().is_empty():
+		return
+	
+	if letter in [".", ",", "!", "?", ":", ";"]:
+		return
+	
+	match dialogue_line.character:
+		"Koho", "???":
+			audio_stream_player.pitch_scale = randf_range(1.10, 1.25)
+		
+		"Aion", "????":
+			audio_stream_player.pitch_scale = randf_range(0.80, 0.95)
+		
+		_:
+			audio_stream_player.pitch_scale = randf_range(0.95, 1.05)
+	
+	audio_stream_player.play()
 #endregion

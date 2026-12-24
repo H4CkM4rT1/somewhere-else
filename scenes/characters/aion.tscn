@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4by61goqprl2" path="res://scenes/characters/aion.gd" id="1_24yq1"]
 [ext_resource type="Texture2D" uid="uid://m8mbwfdyoyc0" path="res://sprites/aion/aion_angry.png" id="2_opq7j"]
 [ext_resource type="FontFile" uid="uid://bo77yd5imesou" path="res://resources/texture/fonts/IMFellEnglish-Regular.ttf" id="3_opq7j"]
+[ext_resource type="AudioStream" uid="uid://08hawec8502d" path="res://audio/music/pixelboss_music_short.mp3" id="4_fhg0v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
 size = Vector2(23, 23)
@@ -74,6 +75,15 @@ color = Color(0.8392157, 0.19607843, 0.19607843, 1)
 energy = 0.8
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_x15ge")
+
+[node name="ProximityMusic" type="AudioStreamPlayer2D" parent="." unique_id=913853787]
+stream = ExtResource("4_fhg0v")
+volume_db = 5.0
+autoplay = true
+max_distance = 450.0
+attenuation = 0.6
+panning_strength = 0.5
+bus = &"Music"
 
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]

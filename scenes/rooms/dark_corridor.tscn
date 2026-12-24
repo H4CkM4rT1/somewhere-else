@@ -152,6 +152,7 @@ shape = SubResource("RectangleShape2D_ha2g6")
 
 [node name="Player" parent="." unique_id=911484585 instance=ExtResource("1_g714b")]
 collision_mask = 9
+footsteps_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=436452469]
 zoom = Vector2(1.5, 1.5)

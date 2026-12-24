@@ -18,13 +18,18 @@ var facing_direction = "down"
 var current_wardrobe: Wardrobe = null
 @export var amibition_light: PointLight2D
 var original_light_energy: float = 1.0
+@export_group("Footsteps")
+@export var footsteps_enabled: bool = false
+@export var footsteps_interval: float = 0.32
+@onready var footsteps: AudioStreamPlayer2D = $Footsteps
+var footstep_timer: float = 0.0
 
 func _ready() -> void:
 	if is_instance_valid(amibition_light):
 		original_light_energy = amibition_light.energy
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if current_state == State.DIALOGUE:
 		velocity = Vector2.ZERO
 		update_animation(Vector2.ZERO)
@@ -41,6 +46,7 @@ func _physics_process(_delta: float) -> void:
 			velocity = direction * speed
 	
 			move_and_slide()
+			update_footsteps(delta)
 			update_animation(direction)
 			update_interactable()
 		
@@ -178,3 +184,22 @@ func exit_hiding() -> void:
 
 func is_hiding() -> bool:
 	return current_state == State.HIDING
+
+func update_footsteps(delta: float) -> void:
+	if not footsteps_enabled:
+		return
+	
+	if current_state != State.NORMAL:
+		footstep_timer = 0.0
+		return
+	
+	if get_real_velocity().length() < 5.0:
+		footstep_timer = 0.0
+		return
+	
+	footstep_timer -= delta
+	
+	if footstep_timer <= 0.0:
+		footsteps.pitch_scale = randf_range(0.90, 1.10)
+		footsteps.play()
+		footstep_timer = footsteps_interval

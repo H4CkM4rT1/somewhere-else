@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4cpw5ym3s15m" path="res://scenes/players/player.gd" id="1_ldeu4"]
 [ext_resource type="Texture2D" uid="uid://bcriu23n167v4" path="res://sprites/koho_sprites/Koho_pixel-Sheet.png" id="2_ldeu4"]
+[ext_resource type="AudioStream" uid="uid://cxxqv88fqi0pl" path="res://audio/sfx/151238__owlstorm__hard-female-footstep-2.wav" id="3_kc87p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kc87p"]
 atlas = ExtResource("2_ldeu4")
@@ -216,6 +217,10 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=843038470]
 position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_ldeu4")
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="." unique_id=974239909]
+stream = ExtResource("3_kc87p")
+bus = &"SFX"
 
 [connection signal="area_entered" from="InteractionArea" to="." method="_on_interaction_area_area_entered"]
 [connection signal="area_exited" from="InteractionArea" to="." method="_on_interaction_area_area_exited"]

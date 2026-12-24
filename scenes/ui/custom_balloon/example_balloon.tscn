@@ -11,7 +11,9 @@
 [ext_resource type="FontFile" uid="uid://dmly28yavqs5l" path="res://resources/texture/fonts/Inconsolata-VariableFont_wdth,wght.ttf" id="6_8jckw"]
 [ext_resource type="Texture2D" uid="uid://be85todolx0xi" path="res://sprites/koho/koho_confundida.png" id="6_r65j3"]
 [ext_resource type="Texture2D" uid="uid://du7455o7wael2" path="res://sprites/koho/koho_enojada.png" id="7_apx8l"]
+[ext_resource type="AudioStream" uid="uid://o6s6v2v6wgju" path="res://audio/sfx/01_soft_tick_06.wav" id="7_sr3y4"]
 [ext_resource type="Texture2D" uid="uid://cme5no0xalqcj" path="res://sprites/koho/koho_incomoda.png" id="8_65pr1"]
+[ext_resource type="AudioStream" uid="uid://djjfe3dnxlqrn" path="res://audio/sfx/02_retro_rpg_03.wav" id="8_nwujf"]
 [ext_resource type="Texture2D" uid="uid://ddrqr1l5j576v" path="res://sprites/koho/koho_orgullosa.png" id="9_8jckw"]
 [ext_resource type="Texture2D" uid="uid://c3rh0a0l3f6v8" path="res://sprites/koho/koho_sorprendida.png" id="10_hbqc6"]
 [ext_resource type="Texture2D" uid="uid://cwujc8ewaq1ar" path="res://sprites/koho/koho_taiyaki.png" id="11_sr3y4"]
@@ -21,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bcomtibkt5qlt" path="res://sprites/aion/aion_happy.png" id="15_yceu8"]
 [ext_resource type="Texture2D" uid="uid://de5bcqeeg1mwy" path="res://sprites/aion/aion_netral.png" id="16_gt7d1"]
 [ext_resource type="FontFile" uid="uid://sftwtgq64lem" path="res://resources/texture/fonts/AnnieUseYourTelescope-Regular.ttf" id="18_apx8l"]
+[ext_resource type="AudioStream" uid="uid://bbveq0jfar441" path="res://audio/sfx/03_typewriter_01.wav" id="22_8jckw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -139,6 +142,9 @@ aion_font = ExtResource("5_65pr1")
 narrator_font = ExtResource("6_8jckw")
 koho_font_size = 32
 narrator_font_size = 24
+koho_voice = ExtResource("7_sr3y4")
+aion_voice = ExtResource("8_nwujf")
+narrator_voice = ExtResource("22_8jckw")
 koho_portraits = Dictionary[String, Texture2D]({
 "angry": ExtResource("7_apx8l"),
 "arrogant": ExtResource("5_2du0t"),
@@ -277,6 +283,8 @@ text = "Response example"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
+volume_db = -8.0
+bus = &"SFX"
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

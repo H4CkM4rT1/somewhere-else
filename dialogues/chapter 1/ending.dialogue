@@ -1,20 +1,20 @@
 ~ aion_ending
-Aion: You... actually won?
-Koho: Of course I did! I'm and idiot, remember?
-Aion: Right... Unfortunately, I remember.
+Aion: You... actually won? [#expression=excited] [#animation=shake]
+Koho: Of course I did! I'm and idiot, remember? [#expression=arrogant]
+Aion: Right... Unfortunately, I remember. [#animation=fade]
 Aion: Well, a promise is a promise.
 Aion: I'll let you continue your journey.
-Koho: Am I getting closer to the Golden Taiyaki?
+Koho: Am I getting closer to the Golden Taiyaki? [#expression=taiyaki] [#animation=pop]
 Aion: Perhaps
-Koho: Perhaps?
+Koho: Perhaps? [#expression=confused]
 Aion: You know, there's something strange about you.
-Koho: Thank you!
-Aion: That wasn't a compliment.
-Aion: I've been counting time for longer than you could possibly imagine...
-Aion: And yet, I've never encountered anything quite like you.
-Koho: Is that good?
-Aion: I suppose only time will tell.
-Koho: Well, goodbye Mr. Idiot!
+Koho: Thank you! [#expression=proud]
+Aion: That wasn't a compliment. [#animation=fade]
+Aion: I've been counting time for longer than you could possibly imagine... [#expression=excited]
+Aion: And yet, I've never encountered anything quite like you. [#expression=excited] [#animation=pop]
+Koho: Is that good? [#expression=uncomfortable]
+Aion: I suppose only time will tell. [#animation=fade]
+Koho: Well, goodbye Mr. Idiot! [#expression=proud] [#animation=pop]
 Aion: ...Goodbye, Koho
 
 => END

@@ -5,6 +5,7 @@ var active_clock: Clock = null
 @onready var hour_label: Label = $Control/Panel/HourLabel
 @export var player: CharacterBody2D
 @onready var clock_hand: TextureRect = $Control/Panel/ClockFace/ClockHand
+@onready var clock_sfx: AudioStreamPlayer = $ClockSFX
 
 func _ready() -> void:
 	hide()
@@ -32,6 +33,9 @@ func _on_previous_button_pressed() -> void:
 	
 	active_clock.change_hour(-1)
 	
+	clock_sfx.pitch_scale = randf_range(0.95, 1.05)
+	clock_sfx.play()
+	
 	update_display()
 
 
@@ -40,6 +44,9 @@ func _on_next_button_pressed() -> void:
 		return
 	
 	active_clock.change_hour(1)
+	
+	clock_sfx.pitch_scale = randf_range(0.95, 1.05)
+	clock_sfx.play()
 	
 	update_display()
 

@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://djpdynu41wrro" path="res://scenes/interactable/interactable.tscn" id="1_nkkm8"]
 [ext_resource type="Script" uid="uid://dqws0fabuq8m7" path="res://scenes/interactable/door.gd" id="2_gg805"]
 [ext_resource type="Texture2D" uid="uid://2uhyakfd838j" path="res://sprites/enviroments/origin_door.png" id="3_mxd7w"]
+[ext_resource type="AudioStream" uid="uid://d2u1usp4bnsr6" path="res://audio/sfx/131029__dymewiz__locking-a-door_02.wav" id="4_lnqit"]
+[ext_resource type="AudioStream" uid="uid://ocr2x3vcmfhd" path="res://audio/sfx/213409__chewiesmissus__wetdooropen4.wav" id="5_uudvi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4b5tc"]
 size = Vector2(42, 38.5)
@@ -30,3 +32,11 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=2077380466]
 position = Vector2(3, -6)
 shape = SubResource("RectangleShape2D_4b5tc")
+
+[node name="LockedSFX" type="AudioStreamPlayer2D" parent="." index="4" unique_id=2108145644]
+stream = ExtResource("4_lnqit")
+bus = &"SFX"
+
+[node name="OpenSFX" type="AudioStreamPlayer2D" parent="." index="5" unique_id=1014222829]
+stream = ExtResource("5_uudvi")
+bus = &"SFX"

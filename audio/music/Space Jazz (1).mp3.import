@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Space Jazz (1).mp3-6eac7869e5382cc639c5080ee7
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

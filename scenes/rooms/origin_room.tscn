@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_hqraq"]
 [ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_km660"]
 [ext_resource type="PackedScene" uid="uid://gfujhtu80lsn" path="res://scenes/rooms/waiting_room.tscn" id="7_0a0jg"]
+[ext_resource type="AudioStream" uid="uid://dh4gp7uqhnu7i" path="res://audio/music/Week 24 - Pull Me Down DEEP WELL.ogg" id="8_km660"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
 size = Vector2(416, 16)
@@ -122,3 +123,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1809462731]
+stream = ExtResource("8_km660")
+autoplay = true
+bus = &"Music"

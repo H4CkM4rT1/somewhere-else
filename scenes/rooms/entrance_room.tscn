@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://coby4pk65ktfi" path="res://scenes/interactable/door.tscn" id="3_6g6as"]
 [ext_resource type="PackedScene" uid="uid://by0fsu87ibo2m" path="res://scenes/ui/custom_balloon/example_balloon.tscn" id="3_csfe6"]
 [ext_resource type="PackedScene" uid="uid://bpyo1ej4m16ug" path="res://scenes/rooms/game_of_time.tscn" id="4_6a67w"]
+[ext_resource type="AudioStream" uid="uid://bpwof62k1lr70" path="res://audio/music/Week 15 - Sunburn BEACH HOUSE.ogg" id="10_q5dej"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x2wqa"]
 texture = ExtResource("1_6g6as")
@@ -91,3 +92,7 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1080154907]
 position = Vector2(-0.5, 85.5)
 shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=514444041]
+stream = ExtResource("10_q5dej")
+autoplay = true
